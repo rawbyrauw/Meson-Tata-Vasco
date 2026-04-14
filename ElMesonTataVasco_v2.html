@@ -1,0 +1,2648 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>El Mesón de Tata Vasco — Cocina & Folklor · Morelia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500;1,600&family=Cinzel:wght@400;600;700&family=Cormorant:ital,wght@0,300;0,400;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+/* ══════════════════════════════════════════════════════
+   DESIGN SYSTEM
+══════════════════════════════════════════════════════ */
+:root {
+  --ink:          #0C0806;
+  --plum:         #2E1528;
+  --gold:         #B49A4A;
+  --gold-light:   #D4B86A;
+  --gold-dim:     rgba(180,154,74,0.18);
+  --cross:        #8B3E3F;
+  --parchment:    #EDE6CE;
+  --cream:        #F7F2E4;
+  --taupe:        #9A8060;
+  --stone:        #C8C0AA;
+  --lux: cubic-bezier(0.16, 1, 0.3, 1);
+  --slow: cubic-bezier(0.25, 0.1, 0.25, 1);
+
+  --f-display: 'Cormorant Garamond', Georgia, serif;
+  --f-label:   'Cinzel', Georgia, serif;
+  --f-body:    'Cormorant', Georgia, serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--ink);
+  color: var(--parchment);
+  font-family: var(--f-body);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+a { color: inherit; text-decoration: none; }
+img { display: block; max-width: 100%; }
+button { cursor: pointer; }
+
+/* Film grain */
+body::after {
+  content: '';
+  position: fixed; inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='250' height='250'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='250' height='250' filter='url(%23g)' opacity='0.025'/%3E%3C/svg%3E");
+  opacity: 0.6;
+  mix-blend-mode: overlay;
+}
+
+/* ══════════════════════════════════════════════════════
+   LOADING SCREEN — Maltese Cross Draw
+══════════════════════════════════════════════════════ */
+#loader {
+  position: fixed; inset: 0; z-index: 8000;
+  background: var(--ink);
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  gap: 2.5rem;
+  transition: opacity 1s var(--lux), transform 1s var(--lux);
+}
+#loader.fade-out { opacity: 0; transform: scale(1.03); pointer-events: none; }
+
+.loader-cross svg { overflow: visible; }
+.cross-path {
+  fill: none;
+  stroke: var(--gold);
+  stroke-width: 1.5;
+  stroke-dasharray: 400;
+  stroke-dashoffset: 400;
+  animation: drawCross 1.8s var(--lux) 0.3s forwards;
+}
+.cross-fill {
+  fill: var(--cross);
+  opacity: 0;
+  animation: fillCross 0.6s ease 1.8s forwards;
+}
+.cross-center {
+  fill: var(--ink);
+  opacity: 0;
+  animation: fillCross 0.6s ease 1.9s forwards;
+}
+@keyframes drawCross {
+  to { stroke-dashoffset: 0; }
+}
+@keyframes fillCross {
+  to { opacity: 1; }
+}
+.loader-text {
+  font-family: var(--f-label);
+  font-size: 0.62rem;
+  letter-spacing: 0.42em;
+  text-transform: uppercase;
+  color: rgba(180,154,74,0.5);
+  opacity: 0;
+  animation: fadeIn 0.8s ease 2s forwards;
+}
+@keyframes fadeIn { to { opacity: 1; } }
+
+/* ══════════════════════════════════════════════════════
+   NAV
+══════════════════════════════════════════════════════ */
+#nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 500;
+  padding: 1.6rem 3.5rem;
+  display: flex; align-items: center; justify-content: space-between;
+  transition: all 0.5s var(--lux);
+}
+#nav.scrolled {
+  background: rgba(12,8,6,0.9);
+  backdrop-filter: blur(20px);
+  padding: 0.9rem 3.5rem;
+  border-bottom: 1px solid rgba(180,154,74,0.1);
+}
+.nav-brand { display: flex; flex-direction: column; gap: 1px; }
+.nav-brand-sub {
+  font-family: var(--f-body); font-style: italic; font-size: 0.68rem;
+  color: var(--gold); letter-spacing: 0.12em;
+}
+.nav-brand-main {
+  font-family: var(--f-label); font-size: 0.88rem;
+  color: var(--parchment); letter-spacing: 0.08em;
+}
+.nav-links {
+  display: flex; gap: 2.5rem; list-style: none; align-items: center;
+}
+.nav-links a {
+  font-family: var(--f-label); font-size: 0.58rem; letter-spacing: 0.24em;
+  text-transform: uppercase; color: rgba(237,230,206,0.6);
+  transition: color 0.3s; position: relative;
+}
+.nav-links a::after {
+  content: ''; position: absolute; bottom: -3px; left: 0; width: 0; height: 1px;
+  background: var(--gold); transition: width 0.4s var(--lux);
+}
+.nav-links a:hover { color: var(--parchment); }
+.nav-links a:hover::after { width: 100%; }
+.nav-social { display: flex; gap: 1rem; align-items: center; }
+.nav-social a {
+  color: rgba(237,230,206,0.5); transition: color 0.3s;
+  display: flex; align-items: center; justify-content: center;
+}
+.nav-social a:hover { color: var(--gold); }
+.nav-cta {
+  font-family: var(--f-label); font-size: 0.58rem; letter-spacing: 0.24em;
+  text-transform: uppercase; color: var(--gold);
+  border: 1px solid rgba(180,154,74,0.4); padding: 0.55rem 1.4rem;
+  background: transparent; transition: all 0.4s var(--lux);
+}
+.nav-cta:hover { background: var(--gold); color: var(--ink); border-color: var(--gold); }
+@media (max-width: 900px) {
+  #nav { padding: 1.2rem 1.5rem; }
+  #nav.scrolled { padding: 0.8rem 1.5rem; }
+  .nav-links, .nav-social { display: none; }
+}
+
+/* ══════════════════════════════════════════════════════
+   HERO — Video Background
+══════════════════════════════════════════════════════ */
+#hero {
+  position: relative; min-height: 100vh;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  overflow: hidden;
+}
+.hero-video-wrap {
+  position: absolute; inset: 0; overflow: hidden; z-index: 0;
+}
+.hero-video-wrap video {
+  width: 100%; height: 100%; object-fit: cover;
+  animation: heroKenBurns 24s ease-in-out infinite alternate;
+  transform-origin: center center;
+}
+/* Placeholder image for when no video is loaded */
+.hero-video-wrap::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+  z-index: -1;
+}
+@keyframes heroKenBurns {
+  0%   { transform: scale(1.0) translateX(0); }
+  100% { transform: scale(1.07) translateX(-1%); }
+}
+.hero-overlay {
+  position: absolute; inset: 0; z-index: 1;
+  background: 
+    radial-gradient(ellipse 70% 80% at 50% 50%, rgba(12,8,6,0.1) 0%, rgba(12,8,6,0.7) 60%, rgba(12,8,6,0.96) 100%),
+    linear-gradient(to bottom, rgba(12,8,6,0.3) 0%, transparent 30%, transparent 60%, rgba(12,8,6,0.8) 100%);
+}
+.hero-content {
+  position: relative; z-index: 2;
+  text-align: center; padding: 2rem 1.5rem;
+  display: flex; flex-direction: column; align-items: center;
+}
+.hero-eyebrow {
+  font-family: var(--f-label); font-size: 0.6rem;
+  letter-spacing: 0.5em; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 1.8rem;
+  opacity: 0; animation: slideUp 1.2s var(--lux) 2.8s forwards;
+}
+.hero-cross-wrap {
+  margin-bottom: 2.2rem;
+  opacity: 0; animation: fadeIn 1s ease 3s forwards;
+}
+.hero-cross-wrap svg {
+  filter: drop-shadow(0 0 30px rgba(139,62,63,0.5)) drop-shadow(0 0 70px rgba(180,154,74,0.25));
+  animation: crossPulse 5s ease-in-out infinite alternate;
+}
+@keyframes crossPulse {
+  0%   { filter: drop-shadow(0 0 20px rgba(139,62,63,0.4)) drop-shadow(0 0 50px rgba(180,154,74,0.2)); }
+  100% { filter: drop-shadow(0 0 45px rgba(139,62,63,0.7)) drop-shadow(0 0 90px rgba(180,154,74,0.4)); }
+}
+.hero-title {
+  font-family: var(--f-display); font-weight: 300;
+  font-size: clamp(3.2rem, 9vw, 7.5rem);
+  color: var(--parchment); letter-spacing: 0.04em; line-height: 0.88;
+  text-shadow: 0 4px 60px rgba(12,8,6,0.5);
+  opacity: 0; animation: slideUp 1.4s var(--lux) 3.1s forwards;
+}
+.hero-title em {
+  font-style: italic; font-weight: 300;
+  color: rgba(237,230,206,0.7);
+}
+.hero-rule {
+  display: flex; align-items: center; gap: 1.2rem;
+  width: min(320px, 70vw); margin: 2.2rem 0;
+  opacity: 0; animation: fadeIn 1s ease 3.5s forwards;
+}
+.hero-rule-line { flex: 1; height: 1px; background: linear-gradient(to right, transparent, var(--gold), transparent); }
+.hero-rule-gem { width: 5px; height: 5px; background: var(--gold); transform: rotate(45deg); flex-shrink: 0; }
+.hero-sub {
+  font-family: var(--f-body); font-style: italic;
+  font-size: clamp(0.95rem, 1.8vw, 1.15rem);
+  color: rgba(180,154,74,0.75); letter-spacing: 0.22em;
+  margin-bottom: 3rem;
+  opacity: 0; animation: slideUp 1.2s var(--lux) 3.4s forwards;
+}
+.hero-ctas {
+  display: flex; gap: 1.2rem; align-items: center; flex-wrap: wrap; justify-content: center;
+  opacity: 0; animation: fadeIn 1s ease 3.7s forwards;
+}
+.btn-primary {
+  font-family: var(--f-label); font-size: 0.62rem; letter-spacing: 0.28em;
+  text-transform: uppercase; padding: 1rem 2.4rem;
+  background: var(--gold); color: var(--ink); border: none;
+  transition: all 0.5s var(--lux); position: relative; overflow: hidden;
+}
+.btn-primary::before {
+  content: ''; position: absolute; inset: 0;
+  background: var(--gold-light); transform: scaleX(0); transform-origin: left;
+  transition: transform 0.5s var(--lux); z-index: 0;
+}
+.btn-primary:hover::before { transform: scaleX(1); }
+.btn-primary span { position: relative; z-index: 1; }
+.btn-ghost {
+  font-family: var(--f-label); font-size: 0.62rem; letter-spacing: 0.28em;
+  text-transform: uppercase; padding: 1rem 2.4rem;
+  background: transparent; color: var(--parchment);
+  border: 1px solid rgba(237,230,206,0.3);
+  transition: all 0.4s var(--lux);
+}
+.btn-ghost:hover { border-color: var(--parchment); background: rgba(237,230,206,0.06); }
+.hero-scroll {
+  position: absolute; bottom: 2.5rem; left: 50%; transform: translateX(-50%);
+  z-index: 2; display: flex; flex-direction: column; align-items: center; gap: 0.6rem;
+  opacity: 0; animation: fadeIn 1s ease 4.2s forwards;
+}
+.hero-scroll span {
+  font-family: var(--f-label); font-size: 0.5rem; letter-spacing: 0.35em;
+  text-transform: uppercase; color: rgba(180,154,74,0.5);
+}
+.hero-scroll-line {
+  width: 1px; height: 40px;
+  background: linear-gradient(to bottom, var(--gold), transparent);
+  animation: scrollPulse 2s ease-in-out infinite;
+}
+@keyframes scrollPulse {
+  0%,100% { opacity: 0.4; transform: scaleY(1); }
+  50% { opacity: 1; transform: scaleY(1.1); }
+}
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* ══════════════════════════════════════════════════════
+   REVEAL
+══════════════════════════════════════════════════════ */
+.reveal { opacity: 0; transform: translateY(32px); transition: opacity 1.2s var(--lux), transform 1.2s var(--lux); }
+.reveal.visible { opacity: 1; transform: none; }
+.reveal-l { opacity: 0; transform: translateX(-32px); transition: opacity 1.2s var(--lux), transform 1.2s var(--lux); }
+.reveal-l.visible { opacity: 1; transform: none; }
+.reveal-r { opacity: 0; transform: translateX(32px); transition: opacity 1.2s var(--lux), transform 1.2s var(--lux); }
+.reveal-r.visible { opacity: 1; transform: none; }
+.d1 { transition-delay: 0.1s; } .d2 { transition-delay: 0.22s; }
+.d3 { transition-delay: 0.34s; } .d4 { transition-delay: 0.46s; }
+.d5 { transition-delay: 0.58s; } .d6 { transition-delay: 0.7s; }
+
+/* Section label component */
+.sec-label {
+  font-family: var(--f-label); font-size: 0.55rem; letter-spacing: 0.38em;
+  text-transform: uppercase; color: var(--gold); display: flex;
+  align-items: center; gap: 0.8rem; margin-bottom: 1.4rem;
+}
+.sec-label::before { content: ''; width: 28px; height: 1px; background: currentColor; opacity: 0.5; }
+
+/* ══════════════════════════════════════════════════════
+   HISTORIA
+══════════════════════════════════════════════════════ */
+#historia {
+  background: var(--cream);
+  padding: 12rem 0 10rem;
+}
+.historia-inner {
+  max-width: 1320px; margin: 0 auto; padding: 0 5rem;
+  display: grid; grid-template-columns: 1fr 1.1fr; gap: 9rem; align-items: center;
+}
+.historia-left h2 {
+  font-family: var(--f-display); font-weight: 300;
+  font-size: clamp(2.6rem, 4.5vw, 4.2rem); color: var(--plum);
+  line-height: 0.9; letter-spacing: 0.01em; margin-bottom: 2.5rem;
+}
+.historia-left h2 em { font-style: italic; color: var(--cross); }
+.historia-quote-inline {
+  font-family: var(--f-body); font-style: italic;
+  font-size: clamp(1.1rem, 1.8vw, 1.3rem); font-weight: 300;
+  color: var(--plum); line-height: 1.75;
+  border-left: 2px solid var(--cross); padding-left: 1.8rem;
+  margin-bottom: 2.2rem;
+}
+.historia-left p {
+  font-size: clamp(0.98rem, 1.4vw, 1.1rem); color: #5A3545;
+  line-height: 1.9; font-weight: 300; margin-bottom: 1.2rem;
+}
+.historia-right { position: relative; padding-top: 3rem; }
+.historia-img-main {
+  width: 100%; aspect-ratio: 4/5; object-fit: cover;
+  filter: brightness(0.9) sepia(0.08);
+}
+.historia-img-accent {
+  position: absolute; bottom: -3rem; left: -3rem;
+  width: 45%; aspect-ratio: 3/4; object-fit: cover;
+  border: 4px solid var(--cream);
+  filter: brightness(0.85) sepia(0.1);
+  box-shadow: 0 20px 60px rgba(12,8,6,0.3);
+}
+.historia-tag {
+  position: absolute; top: 2rem; right: -1rem;
+  background: var(--plum); padding: 1.5rem 1.8rem;
+  font-family: var(--f-label); font-size: 0.55rem; letter-spacing: 0.22em;
+  color: var(--gold); text-transform: uppercase; line-height: 1.9;
+  text-align: center;
+}
+@media (max-width: 900px) {
+  .historia-inner { grid-template-columns: 1fr; gap: 4rem; padding: 0 2rem; }
+  #historia { padding: 6rem 0; }
+  .historia-img-accent { display: none; }
+}
+
+/* ══════════════════════════════════════════════════════
+   SERVICIOS — Full-bleed image cards
+══════════════════════════════════════════════════════ */
+#servicios {
+  background: var(--ink);
+  padding: 10rem 0;
+}
+.servicios-inner {
+  max-width: 1320px; margin: 0 auto; padding: 0 5rem;
+}
+.servicios-header {
+  text-align: center; margin-bottom: 5rem;
+}
+.servicios-header .sec-label { justify-content: center; }
+.servicios-header .sec-label::before { display: none; }
+.servicios-header h2 {
+  font-family: var(--f-display); font-weight: 300;
+  font-size: clamp(2.4rem, 4.5vw, 4rem); color: var(--parchment);
+  letter-spacing: 0.02em;
+}
+.servicios-grid {
+  display: grid; grid-template-columns: repeat(2, 1fr);
+  gap: 2px; background: rgba(180,154,74,0.08);
+}
+.srv-card {
+  position: relative; overflow: hidden; cursor: pointer;
+  aspect-ratio: 4/3;
+}
+.srv-card img {
+  width: 100%; height: 100%; object-fit: cover;
+  transition: transform 1.4s var(--lux), filter 0.8s ease;
+  filter: brightness(0.55) saturate(0.8);
+}
+.srv-card:hover img { transform: scale(1.06); filter: brightness(0.4) saturate(0.7); }
+.srv-card-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(12,8,6,0.85) 0%, rgba(12,8,6,0.1) 55%);
+  transition: background 0.6s ease;
+}
+.srv-card:hover .srv-card-overlay {
+  background: linear-gradient(to top, rgba(12,8,6,0.92) 0%, rgba(12,8,6,0.4) 100%);
+}
+.srv-card-content {
+  position: absolute; inset: 0; padding: 2.5rem 3rem;
+  display: flex; flex-direction: column; justify-content: flex-end;
+}
+.srv-card-num {
+  position: absolute; top: 2rem; right: 2.5rem;
+  font-family: var(--f-display); font-size: 4rem; font-weight: 300;
+  color: rgba(180,154,74,0.15); line-height: 1; letter-spacing: -0.02em;
+  transition: color 0.5s;
+}
+.srv-card:hover .srv-card-num { color: rgba(180,154,74,0.3); }
+.srv-card-tag {
+  font-family: var(--f-label); font-size: 0.52rem; letter-spacing: 0.3em;
+  color: var(--gold); text-transform: uppercase; margin-bottom: 0.6rem;
+}
+.srv-card-title {
+  font-family: var(--f-display); font-weight: 300;
+  font-size: clamp(1.8rem, 2.5vw, 2.5rem); color: var(--parchment);
+  line-height: 1; margin-bottom: 1rem; letter-spacing: 0.02em;
+}
+.srv-card-desc {
+  font-family: var(--f-body); font-style: italic; font-size: 1rem;
+  color: rgba(237,230,206,0.7); line-height: 1.6;
+  max-height: 0; overflow: hidden;
+  transition: max-height 0.6s var(--lux), opacity 0.5s ease;
+  opacity: 0;
+}
+.srv-card:hover .srv-card-desc { max-height: 120px; opacity: 1; }
+.srv-card-cta {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  margin-top: 1.2rem; font-family: var(--f-label); font-size: 0.55rem;
+  letter-spacing: 0.28em; text-transform: uppercase; color: var(--gold);
+  opacity: 0; transform: translateY(8px);
+  transition: opacity 0.5s ease 0.1s, transform 0.5s var(--lux) 0.1s;
+}
+.srv-card:hover .srv-card-cta { opacity: 1; transform: none; }
+.srv-card-cta::after { content: '→'; transition: transform 0.3s; }
+.srv-card:hover .srv-card-cta::after { transform: translateX(4px); }
+/* Gold line from center */
+.srv-card::after {
+  content: ''; position: absolute; bottom: 0; left: 50%;
+  width: 0; height: 2px; background: var(--gold);
+  transform: translateX(-50%); transition: width 0.8s var(--lux);
+}
+.srv-card:hover::after { width: 100%; }
+@media (max-width: 700px) {
+  .servicios-grid { grid-template-columns: 1fr; }
+  .servicios-inner { padding: 0 1.5rem; }
+  #servicios { padding: 5rem 0; }
+}
+
+/* ══════════════════════════════════════════════════════
+   EVENTS WIZARD MODAL
+══════════════════════════════════════════════════════ */
+#events-modal {
+  position: fixed; inset: 0; z-index: 3000;
+  display: flex; align-items: center; justify-content: center;
+  opacity: 0; pointer-events: none;
+  transition: opacity 0.6s var(--lux);
+}
+#events-modal.open { opacity: 1; pointer-events: all; }
+.ev-backdrop {
+  position: absolute; inset: 0;
+  background: rgba(6,4,3,0.88); backdrop-filter: blur(12px);
+}
+.ev-panel {
+  position: relative; z-index: 1;
+  width: min(760px, 96vw); max-height: 92vh;
+  background: #100A06;
+  border: 1px solid rgba(180,154,74,0.18);
+  box-shadow: 0 40px 120px rgba(0,0,0,0.8);
+  display: flex; flex-direction: column;
+  transform: translateY(24px) scale(0.97);
+  transition: transform 0.6s var(--lux);
+  overflow: hidden;
+}
+#events-modal.open .ev-panel { transform: none; }
+.ev-header {
+  padding: 2rem 2.5rem 1.5rem;
+  border-bottom: 1px solid rgba(180,154,74,0.1);
+  display: flex; justify-content: space-between; align-items: flex-start;
+  flex-shrink: 0;
+}
+.ev-header-text {}
+.ev-header-eyebrow {
+  font-family: var(--f-label); font-size: 0.52rem; letter-spacing: 0.3em;
+  color: var(--gold); text-transform: uppercase; margin-bottom: 0.3rem;
+}
+.ev-header-title {
+  font-family: var(--f-display); font-weight: 300;
+  font-size: clamp(1.5rem, 2.5vw, 2rem); color: var(--parchment);
+}
+.ev-close {
+  background: none; border: 1px solid rgba(237,230,206,0.15);
+  color: rgba(237,230,206,0.45); width: 36px; height: 36px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.9rem; transition: all 0.3s; flex-shrink: 0;
+}
+.ev-close:hover { color: var(--parchment); border-color: rgba(237,230,206,0.4); }
+
+/* Progress steps */
+.ev-progress {
+  display: flex; padding: 1.2rem 2.5rem;
+  gap: 0; flex-shrink: 0;
+  border-bottom: 1px solid rgba(180,154,74,0.07);
+}
+.ev-step-dot {
+  display: flex; flex-direction: column; align-items: center; flex: 1; position: relative;
+}
+.ev-step-dot::before {
+  content: ''; position: absolute; top: 10px; right: -50%; width: 100%; height: 1px;
+  background: rgba(180,154,74,0.15);
+}
+.ev-step-dot:last-child::before { display: none; }
+.ev-step-dot .dot {
+  width: 22px; height: 22px; border-radius: 50%;
+  border: 1px solid rgba(180,154,74,0.3);
+  background: transparent; display: flex; align-items: center; justify-content: center;
+  font-family: var(--f-label); font-size: 0.5rem; color: rgba(180,154,74,0.4);
+  position: relative; z-index: 1; transition: all 0.4s;
+  margin-bottom: 0.4rem;
+}
+.ev-step-dot.active .dot { border-color: var(--gold); color: var(--gold); background: rgba(180,154,74,0.08); }
+.ev-step-dot.done .dot { border-color: var(--gold); background: var(--gold); color: var(--ink); }
+.ev-step-dot .step-lbl {
+  font-family: var(--f-label); font-size: 0.46rem; letter-spacing: 0.16em;
+  text-transform: uppercase; color: rgba(180,154,74,0.4);
+  transition: color 0.4s; text-align: center;
+}
+.ev-step-dot.active .step-lbl, .ev-step-dot.done .step-lbl { color: var(--gold); }
+
+/* Step content */
+.ev-body { flex: 1; overflow-y: auto; padding: 2rem 2.5rem; }
+.ev-body::-webkit-scrollbar { width: 3px; }
+.ev-body::-webkit-scrollbar-thumb { background: rgba(180,154,74,0.2); }
+
+.ev-step { display: none; }
+.ev-step.active { display: block; animation: stepIn 0.5s var(--lux); }
+@keyframes stepIn {
+  from { opacity: 0; transform: translateX(16px); }
+  to   { opacity: 1; transform: none; }
+}
+.ev-step-title {
+  font-family: var(--f-display); font-weight: 300;
+  font-size: clamp(1.3rem, 2vw, 1.7rem); color: var(--parchment);
+  margin-bottom: 0.4rem;
+}
+.ev-step-sub {
+  font-family: var(--f-body); font-style: italic; font-size: 0.95rem;
+  color: rgba(180,154,74,0.6); margin-bottom: 2rem;
+}
+/* Option grid */
+.ev-options {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 10px;
+}
+.ev-opt {
+  background: rgba(255,255,255,0.02); border: 1px solid rgba(180,154,74,0.15);
+  padding: 1.4rem 1.2rem; cursor: pointer;
+  transition: all 0.35s var(--lux); text-align: center;
+  display: flex; flex-direction: column; align-items: center; gap: 0.6rem;
+}
+.ev-opt:hover { border-color: rgba(180,154,74,0.4); background: rgba(180,154,74,0.04); }
+.ev-opt.sel { border-color: var(--gold); background: rgba(180,154,74,0.08); }
+.ev-opt-icon { font-size: 1.8rem; }
+.ev-opt-name {
+  font-family: var(--f-label); font-size: 0.58rem; letter-spacing: 0.18em;
+  text-transform: uppercase; color: var(--parchment);
+}
+.ev-opt-sub {
+  font-family: var(--f-body); font-style: italic; font-size: 0.8rem;
+  color: rgba(180,154,74,0.55); line-height: 1.4;
+}
+/* Form fields */
+.ev-form { display: flex; flex-direction: column; gap: 1.2rem; }
+.ev-frow { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.ev-fgroup { display: flex; flex-direction: column; gap: 0.35rem; }
+.ev-label {
+  font-family: var(--f-label); font-size: 0.52rem; letter-spacing: 0.22em;
+  text-transform: uppercase; color: rgba(180,154,74,0.65);
+}
+.ev-input, .ev-select, .ev-textarea {
+  background: rgba(255,255,255,0.025); border: 1px solid rgba(180,154,74,0.2);
+  padding: 0.8rem 1rem; font-family: var(--f-body); font-size: 1rem;
+  color: var(--parchment); outline: none; width: 100%;
+  transition: border-color 0.3s; border-radius: 0;
+  -webkit-appearance: none; appearance: none;
+}
+.ev-input::placeholder { color: rgba(154,128,96,0.5); font-style: italic; }
+.ev-input:focus, .ev-select:focus, .ev-textarea:focus {
+  border-color: var(--gold); box-shadow: 0 0 0 3px rgba(180,154,74,0.06);
+}
+.ev-select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%23B49A4A'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 1rem center;
+  padding-right: 2.5rem; cursor: pointer;
+  background-color: rgba(255,255,255,0.025);
+}
+.ev-select option { background: #1C100C; color: var(--parchment); }
+.ev-textarea { resize: vertical; min-height: 100px; }
+.ev-note {
+  font-family: var(--f-body); font-style: italic; font-size: 0.88rem;
+  color: rgba(180,154,74,0.5); padding: 1rem 1.2rem;
+  border: 1px solid rgba(180,154,74,0.1); background: rgba(180,154,74,0.03);
+  line-height: 1.6;
+}
+/* Summary step */
+.ev-summary {
+  background: rgba(180,154,74,0.04); border: 1px solid rgba(180,154,74,0.12); padding: 1.8rem;
+}
+.ev-summary-row {
+  display: flex; justify-content: space-between; padding: 0.6rem 0;
+  border-bottom: 1px solid rgba(180,154,74,0.08);
+  font-family: var(--f-body); font-size: 0.95rem;
+}
+.ev-summary-row:last-child { border-bottom: none; }
+.ev-summary-row span:first-child { color: rgba(180,154,74,0.6); font-style: italic; }
+.ev-summary-row span:last-child { color: var(--parchment); font-weight: 500; }
+
+/* Footer nav */
+.ev-footer {
+  padding: 1.4rem 2.5rem;
+  border-top: 1px solid rgba(180,154,74,0.1);
+  display: flex; justify-content: space-between; align-items: center;
+  flex-shrink: 0;
+}
+.ev-btn-back {
+  background: none; border: none; color: rgba(154,128,96,0.5);
+  font-family: var(--f-label); font-size: 0.58rem; letter-spacing: 0.22em;
+  text-transform: uppercase; transition: color 0.3s; display: flex; align-items: center; gap: 0.4rem;
+}
+.ev-btn-back:hover { color: var(--taupe); }
+.ev-btn-next {
+  font-family: var(--f-label); font-size: 0.62rem; letter-spacing: 0.26em;
+  text-transform: uppercase; padding: 0.85rem 2.2rem;
+  background: var(--gold); color: var(--ink); border: none;
+  transition: background 0.35s, transform 0.2s;
+}
+.ev-btn-next:hover { background: var(--gold-light); transform: translateX(2px); }
+.ev-btn-wa {
+  font-family: var(--f-label); font-size: 0.62rem; letter-spacing: 0.24em;
+  text-transform: uppercase; padding: 0.85rem 2.2rem;
+  background: #25D366; color: #fff; border: none;
+  display: flex; align-items: center; gap: 0.6rem;
+  transition: background 0.3s;
+}
+.ev-btn-wa:hover { background: #1ebe5a; }
+@media (max-width: 600px) {
+  .ev-frow { grid-template-columns: 1fr; }
+  .ev-body { padding: 1.5rem 1.2rem; }
+  .ev-footer { padding: 1rem 1.2rem; }
+  .ev-header { padding: 1.5rem 1.2rem 1rem; }
+  .ev-progress { padding: 1rem 1.2rem; }
+}
+
+/* ══════════════════════════════════════════════════════
+   MENU — Digital Book
+══════════════════════════════════════════════════════ */
+#menu-section {
+  background: var(--plum);
+  padding: 10rem 0;
+}
+.menu-intro {
+  max-width: 1320px; margin: 0 auto; padding: 0 5rem;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 8rem; align-items: center;
+}
+.menu-intro-left .sec-label { color: var(--gold); }
+.menu-intro-left h2 {
+  font-family: var(--f-display); font-weight: 300;
+  font-size: clamp(2.4rem, 4.5vw, 4rem); color: var(--parchment);
+  line-height: 0.9; letter-spacing: 0.02em; margin-bottom: 1.5rem;
+}
+.menu-intro-left p {
+  font-family: var(--f-body); font-style: italic; font-size: 1.05rem;
+  color: rgba(237,230,206,0.6); line-height: 1.8; margin-bottom: 2rem;
+}
+.menu-cats-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px;
+  background: rgba(180,154,74,0.08);
+}
+.menu-cat-btn {
+  background: rgba(46,21,40,0.7); border: none; cursor: pointer;
+  aspect-ratio: 1; position: relative; overflow: hidden;
+  transition: all 0.5s var(--lux);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 0.5rem; padding: 1rem;
+}
+.menu-cat-btn img {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; opacity: 0.35;
+  transition: opacity 0.5s, transform 1.2s var(--lux);
+}
+.menu-cat-btn:hover img { opacity: 0.6; transform: scale(1.08); }
+.menu-cat-btn .cat-icon {
+  position: relative; z-index: 1; font-size: 1.4rem; transition: transform 0.4s;
+}
+.menu-cat-btn:hover .cat-icon { transform: scale(1.15); }
+.menu-cat-btn .cat-name {
+  position: relative; z-index: 1;
+  font-family: var(--f-label); font-size: 0.52rem; letter-spacing: 0.2em;
+  text-transform: uppercase; color: var(--parchment);
+}
+.menu-cat-btn::after {
+  content: ''; position: absolute; bottom: 0; left: 50%;
+  width: 0; height: 1px; background: var(--gold);
+  transform: translateX(-50%); transition: width 0.6s var(--lux);
+}
+.menu-cat-btn:hover::after { width: 70%; }
+@media (max-width: 900px) {
+  .menu-intro { grid-template-columns: 1fr; gap: 3rem; padding: 0 1.5rem; }
+  .menu-cats-grid { grid-template-columns: repeat(3, 1fr); }
+  #menu-section { padding: 5rem 0; }
+}
+
+/* MENU OVERLAY — Digital Book */
+#menu-overlay {
+  position: fixed; inset: 0; z-index: 2000;
+  background: #0A0604;
+  display: flex; flex-direction: column;
+  transform: translateY(100%);
+  transition: transform 0.7s var(--lux);
+  overflow: hidden;
+}
+#menu-overlay.open { transform: none; }
+#menu-overlay::before {
+  content: '';
+  position: absolute; inset: 0; z-index: 0; pointer-events: none;
+  background: url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1920&q=40') center/cover no-repeat;
+  opacity: 0.04;
+}
+#menu-overlay > * { position: relative; z-index: 1; }
+
+.mo-topbar {
+  display: flex; align-items: center; gap: 1rem;
+  padding: 0.9rem 2rem; border-bottom: 1px solid rgba(180,154,74,0.1);
+  background: rgba(10,6,4,0.95); backdrop-filter: blur(12px);
+  flex-shrink: 0;
+}
+.mo-close {
+  background: none; border: 1px solid rgba(237,230,206,0.15);
+  color: rgba(237,230,206,0.5); width: 34px; height: 34px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.9rem; transition: all 0.3s; flex-shrink: 0;
+}
+.mo-close:hover { color: var(--parchment); border-color: rgba(237,230,206,0.4); }
+.mo-brand {
+  font-family: var(--f-display); font-size: 1rem; color: var(--parchment);
+  letter-spacing: 0.06em; flex: 1; text-align: center;
+}
+.mo-menu-tag {
+  font-family: var(--f-label); font-size: 0.5rem; letter-spacing: 0.22em;
+  color: rgba(180,154,74,0.5); text-transform: uppercase;
+}
+
+/* Category tabs */
+.mo-tabs {
+  display: flex; padding: 0 2rem; gap: 2px;
+  overflow-x: auto; scrollbar-width: none; flex-shrink: 0;
+  border-bottom: 1px solid rgba(180,154,74,0.08);
+  background: rgba(10,6,4,0.7);
+}
+.mo-tabs::-webkit-scrollbar { display: none; }
+.mo-tab {
+  font-family: var(--f-label); font-size: 0.55rem; letter-spacing: 0.2em;
+  text-transform: uppercase; padding: 0.9rem 1.4rem;
+  background: transparent; border: none; border-bottom: 2px solid transparent;
+  color: rgba(237,230,206,0.4); white-space: nowrap;
+  transition: all 0.3s; cursor: pointer; flex-shrink: 0;
+}
+.mo-tab.active { color: var(--gold); border-bottom-color: var(--gold); }
+.mo-tab:hover:not(.active) { color: rgba(237,230,206,0.7); }
+
+/* Book pages — no internal scroll */
+.mo-book {
+  flex: 1; overflow: hidden; position: relative;
+  display: flex; flex-direction: column;
+}
+.mo-page-content {
+  flex: 1; overflow: hidden;
+  padding: 1.5rem 2.5rem 1rem;
+}
+.mo-dishes-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 2px; background: rgba(180,154,74,0.05);
+  height: 100%;
+  align-content: start;
+}
+.mo-dish-card {
+  background: rgba(18,10,6,0.9);
+  display: flex; flex-direction: column;
+  cursor: pointer; position: relative; overflow: hidden;
+  transition: background 0.4s;
+}
+.mo-dish-card:hover { background: rgba(28,16,10,0.95); }
+.mo-dish-img {
+  width: 100%; aspect-ratio: 4/3; object-fit: cover;
+  display: block;
+  transition: transform 1.2s var(--lux), filter 0.6s;
+  filter: brightness(0.8) saturate(0.85);
+}
+.mo-dish-card:hover .mo-dish-img { transform: scale(1.05); filter: brightness(0.7); }
+/* Gold reveal line */
+.mo-dish-card::after {
+  content: ''; position: absolute; bottom: 0; left: 50%;
+  width: 0; height: 1px; background: var(--gold);
+  transform: translateX(-50%); transition: width 1.2s var(--lux);
+}
+.mo-dish-card:hover::after { width: 60%; }
+.mo-dish-body { padding: 0.9rem 1rem; display: flex; flex-direction: column; gap: 0.25rem; }
+.mo-dish-name {
+  font-family: var(--f-display); font-size: 1rem; font-weight: 500;
+  color: var(--parchment); line-height: 1.2;
+}
+.mo-dish-desc {
+  font-family: var(--f-body); font-style: italic;
+  font-size: 0.8rem; color: rgba(154,128,96,0.75); line-height: 1.45;
+}
+.mo-dish-foot {
+  margin-top: 0.5rem; display: flex; align-items: center; justify-content: space-between;
+}
+.mo-dish-price {
+  font-family: var(--f-label); font-size: 0.7rem; color: var(--gold); letter-spacing: 0.06em;
+}
+.mo-dish-add {
+  opacity: 0; transform: translateX(4px);
+  font-family: var(--f-label); font-size: 0.48rem; letter-spacing: 0.18em;
+  text-transform: uppercase; color: var(--gold); background: none;
+  border: 1px solid rgba(180,154,74,0.3); padding: 0.3rem 0.65rem;
+  transition: opacity 0.5s var(--lux), transform 0.5s var(--lux), border-color 0.3s;
+}
+.mo-dish-card:hover .mo-dish-add { opacity: 1; transform: none; }
+.mo-dish-add:hover { border-color: var(--gold); background: rgba(180,154,74,0.08); }
+
+/* Pagination */
+.mo-pagination {
+  display: flex; align-items: center; justify-content: center; gap: 0.8rem;
+  padding: 0.8rem 2rem;
+  border-top: 1px solid rgba(180,154,74,0.08);
+  background: rgba(10,6,4,0.9); flex-shrink: 0;
+}
+.mo-page-btn {
+  font-family: var(--f-label); font-size: 0.55rem; letter-spacing: 0.18em;
+  text-transform: uppercase; padding: 0.45rem 1rem;
+  background: transparent; border: 1px solid rgba(237,230,206,0.15);
+  color: rgba(237,230,206,0.4); transition: all 0.3s; cursor: pointer;
+}
+.mo-page-btn:hover:not(:disabled) { border-color: var(--gold); color: var(--gold); }
+.mo-page-btn:disabled { opacity: 0.2; cursor: not-allowed; }
+.mo-page-indicator {
+  font-family: var(--f-label); font-size: 0.55rem; letter-spacing: 0.22em;
+  color: rgba(180,154,74,0.5); text-transform: uppercase;
+}
+.mo-page-dot {
+  width: 5px; height: 5px; background: rgba(180,154,74,0.2);
+  border-radius: 50%; transition: all 0.3s; cursor: pointer;
+}
+.mo-page-dot.active { background: var(--gold); width: 14px; border-radius: 3px; }
+
+/* MENÚ EJECUTIVO tab */
+.mo-ejecutivo-panel {
+  padding: 2.5rem; max-width: 900px; margin: 0 auto;
+}
+.ej-header {
+  display: flex; align-items: flex-start; gap: 3rem; margin-bottom: 3rem;
+}
+.ej-badge {
+  background: var(--cross); color: var(--parchment);
+  font-family: var(--f-label); font-size: 0.5rem; letter-spacing: 0.22em;
+  text-transform: uppercase; padding: 0.4rem 0.9rem; white-space: nowrap;
+  margin-top: 0.3rem; flex-shrink: 0;
+}
+.ej-intro h3 {
+  font-family: var(--f-display); font-weight: 300;
+  font-size: clamp(1.5rem, 2.5vw, 2rem); color: var(--parchment);
+  margin-bottom: 0.6rem;
+}
+.ej-intro p {
+  font-family: var(--f-body); font-style: italic; font-size: 1rem;
+  color: rgba(237,230,206,0.55); line-height: 1.7;
+}
+.ej-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 2px; }
+.ej-card {
+  background: rgba(255,255,255,0.025); border: 1px solid rgba(180,154,74,0.1);
+  padding: 1.8rem; position: relative; overflow: hidden;
+  transition: background 0.4s, border-color 0.4s;
+}
+.ej-card:hover { background: rgba(180,154,74,0.04); border-color: rgba(180,154,74,0.25); }
+.ej-card-tag {
+  font-family: var(--f-label); font-size: 0.48rem; letter-spacing: 0.22em;
+  color: var(--gold); text-transform: uppercase; margin-bottom: 0.6rem;
+}
+.ej-card-name {
+  font-family: var(--f-display); font-size: 1.1rem; color: var(--parchment); margin-bottom: 0.4rem;
+}
+.ej-card-desc {
+  font-family: var(--f-body); font-style: italic; font-size: 0.88rem;
+  color: rgba(154,128,96,0.75); line-height: 1.5; margin-bottom: 1rem;
+}
+.ej-card-price {
+  font-family: var(--f-label); font-size: 0.7rem; color: var(--gold); letter-spacing: 0.08em;
+}
+.ej-wa-btn {
+  display: inline-flex; align-items: center; gap: 0.6rem; margin-top: 2.5rem;
+  font-family: var(--f-label); font-size: 0.6rem; letter-spacing: 0.24em;
+  text-transform: uppercase; padding: 0.95rem 2.2rem;
+  background: #25D366; color: #fff; border: none;
+  transition: background 0.3s;
+}
+.ej-wa-btn:hover { background: #1ebe5a; }
+
+/* Cart pill in overlay */
+.mo-cart-pill {
+  display: flex; align-items: center; gap: 0.4rem;
+  background: rgba(180,154,74,0.08); border: 1px solid rgba(180,154,74,0.25);
+  padding: 0.38rem 0.85rem; cursor: pointer; transition: all 0.3s; flex-shrink: 0;
+  font-family: var(--f-label); font-size: 0.58rem; color: var(--gold);
+}
+.mo-cart-pill:hover { background: rgba(180,154,74,0.15); }
+.mo-cart-count {
+  background: var(--cross); color: #fff;
+  width: 16px; height: 16px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.5rem; font-weight: 700;
+}
+
+/* ══════════════════════════════════════════════════════
+   ESENCIA (ex-Modelos)
+══════════════════════════════════════════════════════ */
+#esencia {
+  background: #130C08;
+  padding: 10rem 0;
+}
+.esencia-inner {
+  max-width: 1320px; margin: 0 auto; padding: 0 5rem;
+}
+.esencia-header { text-align: center; margin-bottom: 6rem; }
+.esencia-header .sec-label { justify-content: center; }
+.esencia-header .sec-label::before { display: none; }
+.esencia-header h2 {
+  font-family: var(--f-display); font-weight: 300;
+  font-size: clamp(2.2rem, 4vw, 3.5rem); color: var(--parchment);
+}
+.esencia-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 1px; background: rgba(180,154,74,0.08);
+}
+.esencia-card {
+  background: rgba(20,12,8,0.9); padding: 4.5rem 3.5rem;
+  position: relative; overflow: hidden;
+  transition: background 0.6s var(--lux);
+}
+.esencia-card:hover { background: rgba(25,15,10,1); }
+.esencia-card::after {
+  content: ''; position: absolute; bottom: 0; left: 50%;
+  width: 0; height: 1px; background: var(--gold);
+  transform: translateX(-50%); transition: width 1.2s var(--lux);
+}
+.esencia-card:hover::after { width: 100%; }
+.esencia-icon { font-size: 2rem; margin-bottom: 2.2rem; opacity: 0.65; }
+.esencia-title {
+  font-family: var(--f-label); font-size: 0.62rem; letter-spacing: 0.28em;
+  text-transform: uppercase; color: var(--gold); margin-bottom: 1.2rem;
+}
+.esencia-text {
+  font-family: var(--f-body); font-style: italic; font-size: 1.05rem;
+  color: rgba(212,200,175,0.7); line-height: 1.9; font-weight: 300;
+}
+@media (max-width: 900px) {
+  .esencia-grid { grid-template-columns: 1fr; }
+  .esencia-inner { padding: 0 1.5rem; }
+  #esencia { padding: 5rem 0; }
+}
+
+/* ══════════════════════════════════════════════════════
+   PHOTO STRIP
+══════════════════════════════════════════════════════ */
+.photo-strip {
+  display: grid; grid-template-columns: 1fr 2fr 1fr;
+  gap: 2px;
+}
+.photo-strip img {
+  width: 100%; height: 440px; object-fit: cover;
+  filter: brightness(0.75) saturate(0.8);
+  transition: filter 0.6s, transform 0.8s var(--lux);
+  transform-origin: center center;
+}
+.photo-strip img:hover { filter: brightness(0.9) saturate(1); transform: scale(1.01); }
+@media (max-width: 700px) {
+  .photo-strip { grid-template-columns: 1fr; }
+  .photo-strip img { height: 260px; }
+}
+
+/* ══════════════════════════════════════════════════════
+   MISION
+══════════════════════════════════════════════════════ */
+#mision {
+  background: var(--ink);
+  padding: 12rem 0;
+  position: relative; overflow: hidden;
+}
+.mision-bg-img {
+  position: absolute; inset: 0;
+  background: url('https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=1920&q=40') center/cover no-repeat;
+  opacity: 0.06;
+}
+.mision-inner {
+  max-width: 860px; margin: 0 auto; padding: 0 4rem;
+  text-align: center; position: relative; z-index: 1;
+}
+.mision-inner .sec-label { justify-content: center; }
+.mision-inner .sec-label::before { display: none; }
+.mision-inner h2 {
+  font-family: var(--f-display); font-weight: 300;
+  font-size: clamp(2rem, 4vw, 3.2rem); color: var(--parchment);
+  letter-spacing: 0.03em; line-height: 0.9; margin: 1rem 0 3rem;
+}
+.mision-text {
+  font-family: var(--f-body); font-size: clamp(1.1rem, 1.8vw, 1.3rem);
+  color: rgba(212,200,175,0.8); line-height: 1.9; font-weight: 300; font-style: italic;
+  margin-bottom: 1.5rem;
+}
+@media (max-width: 600px) { .mision-inner { padding: 0 1.5rem; } #mision { padding: 6rem 0; } }
+
+/* ══════════════════════════════════════════════════════
+   RESERVAR
+══════════════════════════════════════════════════════ */
+#reservar {
+  background: var(--cream);
+  padding: 10rem 0;
+}
+.reservar-inner {
+  max-width: 1320px; margin: 0 auto; padding: 0 5rem;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 8rem; align-items: start;
+}
+.reservar-left .sec-label { color: var(--cross); }
+.reservar-left .sec-label::before { background: var(--cross); }
+.reservar-left h2 {
+  font-family: var(--f-display); font-weight: 300;
+  font-size: clamp(2.2rem, 4vw, 3.5rem); color: var(--plum);
+  line-height: 0.9; margin-bottom: 1.8rem;
+}
+.reservar-left p {
+  font-family: var(--f-body); font-style: italic; font-size: 1.05rem;
+  color: #5A3545; line-height: 1.8; margin-bottom: 2.5rem; font-weight: 300;
+}
+.contact-info { display: flex; flex-direction: column; gap: 1.2rem; }
+.contact-row {
+  display: flex; align-items: flex-start; gap: 1rem;
+}
+.contact-icon {
+  width: 34px; height: 34px; border: 1px solid rgba(139,62,63,0.35);
+  display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+}
+.contact-lbl {
+  font-family: var(--f-label); font-size: 0.52rem; letter-spacing: 0.2em;
+  text-transform: uppercase; color: var(--cross); margin-bottom: 0.18rem;
+}
+.contact-val {
+  font-family: var(--f-body); font-size: 0.96rem; color: var(--plum); line-height: 1.5;
+}
+/* Form */
+.reservar-form { display: flex; flex-direction: column; gap: 1.2rem; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.fgroup { display: flex; flex-direction: column; gap: 0.35rem; }
+.flabel {
+  font-family: var(--f-label); font-size: 0.52rem; letter-spacing: 0.22em;
+  text-transform: uppercase; color: #8A6050;
+}
+.finput, .fselect, .ftextarea {
+  background: #fff; border: 1px solid var(--stone);
+  padding: 0.85rem 1rem; font-family: var(--f-body); font-size: 1rem;
+  color: var(--plum); outline: none; width: 100%;
+  transition: border-color 0.3s, box-shadow 0.3s; -webkit-appearance: none;
+}
+.finput::placeholder { color: var(--taupe); font-style: italic; }
+.finput:focus, .fselect:focus, .ftextarea:focus {
+  border-color: var(--cross); box-shadow: 0 0 0 3px rgba(139,62,63,0.07);
+}
+.ftextarea { resize: vertical; min-height: 90px; }
+.fselect {
+  cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%238B3E3F'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 1rem center;
+  padding-right: 2.5rem; background-color: #fff;
+}
+.fselect option { color: var(--plum); }
+.btn-reservar {
+  font-family: var(--f-label); font-size: 0.62rem; letter-spacing: 0.28em;
+  text-transform: uppercase; padding: 1rem 2rem; background: var(--plum);
+  color: var(--parchment); border: none; width: 100%; margin-top: 0.3rem;
+  position: relative; overflow: hidden; transition: color 0.4s;
+}
+.btn-reservar::before {
+  content: ''; position: absolute; inset: 0; background: var(--cross);
+  transform: scaleX(0); transform-origin: left; transition: transform 0.45s var(--lux);
+  z-index: 0;
+}
+.btn-reservar:hover::before { transform: scaleX(1); }
+.btn-reservar span { position: relative; z-index: 1; }
+.form-success {
+  text-align: center; padding: 3rem; background: #fff;
+  border: 1px solid var(--stone); display: none;
+}
+.form-success.visible { display: block; }
+.form-success h3 {
+  font-family: var(--f-display); font-size: 1.5rem; color: var(--plum); margin-bottom: 0.7rem;
+}
+.form-success p {
+  font-family: var(--f-body); font-style: italic; color: #5A3545; font-size: 1rem;
+}
+@media (max-width: 900px) {
+  .reservar-inner { grid-template-columns: 1fr; gap: 3rem; padding: 0 1.5rem; }
+  .form-row { grid-template-columns: 1fr; }
+  #reservar { padding: 5rem 0; }
+}
+
+/* ══════════════════════════════════════════════════════
+   FOOTER
+══════════════════════════════════════════════════════ */
+#footer {
+  background: var(--ink);
+  border-top: 1px solid rgba(180,154,74,0.1);
+  padding: 5rem 0 2.5rem;
+}
+.footer-inner { max-width: 1320px; margin: 0 auto; padding: 0 5rem; }
+.footer-top {
+  display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 4rem; padding-bottom: 4rem;
+  border-bottom: 1px solid rgba(180,154,74,0.1); margin-bottom: 2.5rem;
+}
+.footer-brand-name {
+  font-family: var(--f-label); font-size: 0.7rem; letter-spacing: 0.08em;
+  color: var(--gold); margin-bottom: 0.15rem;
+}
+.footer-brand-main {
+  font-family: var(--f-display); font-weight: 300;
+  font-size: 2rem; color: var(--parchment); letter-spacing: 0.04em; margin-bottom: 1.2rem;
+}
+.footer-brand p {
+  font-family: var(--f-body); font-style: italic; font-size: 0.92rem;
+  color: rgba(154,128,96,0.65); line-height: 1.7; max-width: 280px;
+  margin-bottom: 1.5rem;
+}
+.footer-social { display: flex; gap: 1rem; align-items: center; }
+.footer-social a {
+  width: 36px; height: 36px; border: 1px solid rgba(180,154,74,0.2);
+  display: flex; align-items: center; justify-content: center;
+  color: rgba(180,154,74,0.5); transition: all 0.3s;
+}
+.footer-social a:hover { border-color: var(--gold); color: var(--gold); }
+.footer-col h4 {
+  font-family: var(--f-label); font-size: 0.58rem; letter-spacing: 0.26em;
+  text-transform: uppercase; color: var(--gold); margin-bottom: 1.4rem;
+}
+.footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.7rem; }
+.footer-col li {
+  font-family: var(--f-body); font-size: 0.9rem; color: rgba(154,128,96,0.6);
+  cursor: pointer; transition: color 0.3s;
+}
+.footer-col li:hover { color: var(--parchment); }
+.footer-bottom {
+  display: flex; justify-content: space-between; align-items: center;
+  flex-wrap: wrap; gap: 1rem;
+}
+.footer-copy {
+  font-family: var(--f-body); font-size: 0.78rem;
+  color: rgba(154,128,96,0.35); font-style: italic;
+}
+@media (max-width: 900px) {
+  .footer-top { grid-template-columns: 1fr 1fr; gap: 2.5rem; }
+  .footer-inner { padding: 0 1.5rem; }
+}
+@media (max-width: 480px) { .footer-top { grid-template-columns: 1fr; } }
+
+/* ══════════════════════════════════════════════════════
+   CHAT FAB & PANEL
+══════════════════════════════════════════════════════ */
+#chat-fab {
+  position: fixed; bottom: 2rem; right: 2rem; z-index: 800;
+  width: 58px; height: 58px; background: var(--plum);
+  border: 1px solid rgba(180,154,74,0.35);
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; box-shadow: 0 4px 30px rgba(12,8,6,0.6);
+  transition: all 0.4s var(--lux);
+}
+#chat-fab:hover {
+  background: var(--cross); border-color: var(--cross);
+  box-shadow: 0 8px 40px rgba(139,62,63,0.45); transform: scale(1.06);
+}
+.fab-tip {
+  position: absolute; right: calc(100% + 10px); top: 50%;
+  transform: translateY(-50%);
+  background: var(--plum); border: 1px solid rgba(180,154,74,0.22);
+  padding: 0.35rem 0.85rem; white-space: nowrap;
+  font-family: var(--f-label); font-size: 0.52rem; letter-spacing: 0.2em; color: var(--gold);
+  text-transform: uppercase; opacity: 0; pointer-events: none; transition: opacity 0.3s;
+}
+#chat-fab:hover .fab-tip { opacity: 1; }
+#chat-panel {
+  position: fixed; bottom: 5.5rem; right: 2rem;
+  width: min(420px, calc(100vw - 2rem)); height: 560px; z-index: 799;
+  background: #0D0906; border: 1px solid rgba(180,154,74,0.15);
+  box-shadow: 0 10px 60px rgba(12,8,6,0.9);
+  display: flex; flex-direction: column;
+  transform: scale(0.92) translateY(20px); transform-origin: bottom right;
+  opacity: 0; pointer-events: none; transition: all 0.45s var(--lux);
+}
+#chat-panel.open { transform: scale(1) translateY(0); opacity: 1; pointer-events: all; }
+.cp-head {
+  padding: 1rem 1.2rem; border-bottom: 1px solid rgba(180,154,74,0.12);
+  display: flex; align-items: center; gap: 0.75rem; flex-shrink: 0;
+  background: #120A07;
+}
+.cp-av {
+  width: 36px; height: 36px; border: 1px solid rgba(180,154,74,0.25);
+  background: rgba(180,154,74,0.05); display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+}
+.cp-info { flex: 1; }
+.cp-name { font-family: var(--f-display); font-size: 0.88rem; color: var(--parchment); letter-spacing: 0.04em; }
+.cp-status { font-family: var(--f-body); font-style: italic; font-size: 0.7rem; color: var(--teal,#7B9FA6); display: flex; align-items: center; gap: 0.35rem; }
+.cp-dot { width: 5px; height: 5px; border-radius: 50%; background: #7B9FA6; animation: blink 2.2s ease-in-out infinite; }
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0.2}}
+.cp-close { background: none; border: none; cursor: pointer; color: rgba(212,200,175,0.35); font-size: 1.1rem; transition: color 0.2s; padding: 0.2rem; }
+.cp-close:hover { color: var(--parchment); }
+.cp-qps { overflow-x: auto; overflow-y: hidden; display: flex; gap: 0.4rem; padding: 0.6rem 1rem 0; flex-shrink: 0; scrollbar-width: none; }
+.cp-qps::-webkit-scrollbar { display: none; }
+.cp-qp { font-family: var(--f-body); font-style: italic; font-size: 0.75rem; color: rgba(212,200,175,0.5); border: 1px solid rgba(180,154,74,0.15); padding: 0.25rem 0.65rem; cursor: pointer; background: transparent; white-space: nowrap; transition: all 0.2s; }
+.cp-qp:hover { border-color: rgba(180,154,74,0.4); color: var(--gold); }
+.cp-msgs { flex: 1; overflow-y: auto; padding: 1.1rem; display: flex; flex-direction: column; gap: 0.9rem; scroll-behavior: smooth; }
+.cp-msgs::-webkit-scrollbar { width: 3px; }
+.cp-msgs::-webkit-scrollbar-thumb { background: rgba(180,154,74,0.15); }
+.cp-msg { display: flex; gap: 0.55rem; animation: msgIn 0.35s ease forwards; opacity: 0; }
+.cp-msg.user { flex-direction: row-reverse; }
+@keyframes msgIn { from{opacity:0;transform:translateY(6px)} to{opacity:1;transform:none} }
+.cp-avatar { width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px; }
+.cp-avatar.v { background: rgba(180,154,74,0.06); border: 1px solid rgba(180,154,74,0.22); }
+.cp-avatar.u { background: rgba(139,62,63,0.12); border: 1px solid rgba(139,62,63,0.25); font-family: var(--f-display); font-size: 0.68rem; color: var(--cross); }
+.cp-bubble { max-width: 78%; padding: 0.7rem 0.9rem; line-height: 1.65; font-size: 0.88rem; }
+.cp-msg.v .cp-bubble { background: linear-gradient(145deg,#1C1009,#140C06); border: 1px solid rgba(180,154,74,0.12); color: #E4D5B0; font-family: var(--f-body); border-radius: 0 6px 6px 6px; }
+.cp-msg.user .cp-bubble { background: rgba(139,62,63,0.1); border: 1px solid rgba(139,62,63,0.22); color: #F2E6C4; font-family: var(--f-body); border-radius: 6px 0 6px 6px; text-align: right; }
+.cp-sender { font-size: 0.58rem; letter-spacing: 0.14em; text-transform: uppercase; font-family: var(--f-label); margin-bottom: 0.25rem; color: rgba(180,154,74,0.5); }
+.cp-msg.user .cp-sender { color: rgba(139,62,63,0.5); }
+.cp-typing { display: flex; gap: 4px; align-items: center; padding: 0.3rem 0; }
+.cp-td { width: 5px; height: 5px; border-radius: 50%; background: rgba(180,154,74,0.3); animation: tb 1.4s ease-in-out infinite; }
+.cp-td:nth-child(2){animation-delay:.2s} .cp-td:nth-child(3){animation-delay:.4s}
+@keyframes tb{0%,60%,100%{transform:translateY(0);opacity:.3}30%{transform:translateY(-4px);opacity:1}}
+.cp-input-row { padding: 0.8rem 1rem; border-top: 1px solid rgba(180,154,74,0.1); display: flex; gap: 0.5rem; align-items: flex-end; background: rgba(12,8,5,0.7); flex-shrink: 0; }
+.cp-input { flex: 1; background: rgba(255,255,255,0.025); border: 1px solid rgba(180,154,74,0.15); padding: 0.6rem 0.85rem; font-family: var(--f-body); font-size: 0.92rem; color: #E4D5B0; outline: none; resize: none; min-height: 40px; max-height: 100px; transition: border-color 0.3s; line-height: 1.45; }
+.cp-input::placeholder { color: rgba(122,100,65,0.55); font-style: italic; }
+.cp-input:focus { border-color: rgba(180,154,74,0.35); }
+.cp-send { width: 40px; height: 40px; background: transparent; border: 1px solid var(--gold); color: var(--gold); cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all 0.3s; flex-shrink: 0; }
+.cp-send:hover { background: var(--gold); color: var(--ink); }
+.cp-send:disabled { opacity: 0.3; cursor: not-allowed; }
+
+/* ══════════════════════════════════════════════════════
+   KITCHEN VIEW
+══════════════════════════════════════════════════════ */
+#kitchen-view {
+  position: fixed; inset: 0; z-index: 9999; background: #0A0603;
+  flex-direction: column; overflow: hidden;
+}
+.kitchen-hd { display: flex; align-items: center; justify-content: space-between; padding: 1rem 2rem; background: #100A06; border-bottom: 1px solid rgba(180,154,74,0.15); flex-shrink: 0; }
+.kitchen-brand-name { font-family: var(--f-display); font-size: 1rem; color: var(--parchment); letter-spacing: 0.06em; }
+.kitchen-brand-sub { font-family: var(--f-label); font-size: 0.55rem; letter-spacing: 0.18em; color: var(--cross); text-transform: uppercase; }
+.kitchen-controls { display: flex; gap: 0.6rem; }
+.kitchen-refresh, .kitchen-clear { font-family: var(--f-label); font-size: 0.55rem; letter-spacing: 0.18em; text-transform: uppercase; padding: 0.5rem 1rem; cursor: pointer; border: 1px solid rgba(180,154,74,0.28); background: transparent; color: var(--gold); transition: all 0.25s; }
+.kitchen-refresh:hover { background: rgba(180,154,74,0.1); }
+.kitchen-clear { border-color: rgba(139,62,63,0.3); color: var(--cross); }
+.kitchen-clear:hover { background: rgba(139,62,63,0.1); }
+.kitchen-body { flex: 1; overflow-y: auto; padding: 1.5rem 2rem; }
+.kitchen-empty p { font-family: var(--f-display); font-size: 1.3rem; color: rgba(237,230,206,0.25); }
+.kitchen-empty span { font-family: var(--f-body); font-style: italic; font-size: 0.9rem; color: rgba(154,128,96,0.25); }
+.kitchen-orders { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 1.2rem; }
+.kitchen-card { background: #150E09; border: 1px solid rgba(180,154,74,0.12); overflow: hidden; animation: kIn 0.4s var(--lux); }
+@keyframes kIn { from{opacity:0;transform:translateY(10px)} to{opacity:1;transform:none} }
+.kitchen-card.status-preparando { border-color: rgba(192,120,40,0.4); }
+.kitchen-card.status-listo { border-color: rgba(122,148,114,0.4); opacity: 0.65; }
+.kitchen-card-hd { display: flex; justify-content: space-between; padding: 0.9rem 1.1rem; background: rgba(180,154,74,0.03); border-bottom: 1px solid rgba(180,154,74,0.08); gap: 0.5rem; }
+.kitchen-folio { font-family: var(--f-display); font-size: 0.95rem; color: var(--gold); letter-spacing: 0.05em; }
+.kitchen-meta { font-family: var(--f-label); font-size: 0.55rem; letter-spacing: 0.14em; color: var(--taupe); margin-top: 0.15rem; }
+.kitchen-time { font-family: var(--f-label); font-size: 0.58rem; color: rgba(154,128,96,0.45); }
+.kitchen-card-items { padding: 0.7rem 1.1rem; border-bottom: 1px solid rgba(180,154,74,0.07); }
+.kitchen-item-row { display: flex; justify-content: space-between; padding: 0.3rem 0; font-family: var(--f-body); font-size: 0.88rem; color: rgba(212,200,175,0.8); }
+.kitchen-item-qty { font-family: var(--f-display); font-size: 0.85rem; color: var(--cross); font-weight: 700; margin-right: 0.6rem; }
+.kitchen-notas { padding: 0.5rem 1.1rem; font-family: var(--f-body); font-style: italic; font-size: 0.8rem; color: rgba(154,128,96,0.5); }
+.kitchen-card-actions { display: flex; gap: 1px; }
+.kitchen-action-btn { flex: 1; font-family: var(--f-label); font-size: 0.55rem; letter-spacing: 0.18em; text-transform: uppercase; padding: 0.7rem; cursor: pointer; border: none; transition: all 0.25s; }
+.kitchen-action-btn.preparando { background: rgba(192,120,40,0.12); color: var(--amber,#C07828); }
+.kitchen-action-btn.preparando:hover { background: rgba(192,120,40,0.25); }
+.kitchen-action-btn.listo { background: rgba(122,148,114,0.12); color: #7A9472; }
+.kitchen-action-btn.listo:hover { background: rgba(122,148,114,0.25); }
+.kitchen-action-btn.cancelar { background: rgba(139,62,63,0.08); color: rgba(139,62,63,0.55); flex: 0 0 auto; padding: 0.7rem 1rem; }
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════
+   LOADING SCREEN — Maltese Cross Draw
+══════════════════════════════════════════ -->
+<div id="loader">
+  <div class="loader-cross">
+    <svg width="96" height="96" viewBox="0 0 100 100">
+      <!-- Outline draw animation -->
+      <polygon class="cross-path"
+        points="50,6 57,33 80,20 67,43 94,50 67,57 80,80 57,67 50,94 43,67 20,80 33,57 6,50 33,43 20,20 43,33"/>
+      <!-- Fill animation -->
+      <polygon class="cross-fill"
+        points="50,6 57,33 80,20 67,43 94,50 67,57 80,80 57,67 50,94 43,67 20,80 33,57 6,50 33,43 20,20 43,33"/>
+      <!-- Center dot -->
+      <circle class="cross-center" cx="50" cy="50" r="9"/>
+      <circle class="cross-center" cx="50" cy="50" r="4.5" style="fill:var(--gold);animation-delay:1.9s"/>
+    </svg>
+  </div>
+  <p class="loader-text">El Mesón de Tata Vasco</p>
+</div>
+
+<!-- ══════════════════════════════════════════
+   NAVIGATION
+══════════════════════════════════════════ -->
+<nav id="nav">
+  <a href="#hero" class="nav-brand">
+    <span class="nav-brand-sub">El Mesón de</span>
+    <span class="nav-brand-main">Tata Vasco</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#historia">Historia</a></li>
+    <li><a href="#servicios">Servicios</a></li>
+    <li><a href="#menu-section">Menú</a></li>
+    <li><a href="#reservar">Reservar</a></li>
+  </ul>
+  <div class="nav-social">
+    <a href="https://www.instagram.com/elmesondetatavasco/" target="_blank" rel="noopener" aria-label="Instagram">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+        <rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/>
+        <circle cx="17.5" cy="6.5" r="1.5" fill="currentColor" stroke="none"/>
+      </svg>
+    </a>
+    <a href="https://wa.me/524431234567" target="_blank" rel="noopener" aria-label="WhatsApp">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+      </svg>
+    </a>
+    <a href="#reservar" class="nav-cta">Reservar Mesa</a>
+  </div>
+</nav>
+
+<!-- ══════════════════════════════════════════
+   HERO
+══════════════════════════════════════════ -->
+<section id="hero">
+  <div class="hero-video-wrap">
+    <!-- Replace with your real video: <source src="hero.mp4" type="video/mp4"> -->
+    <video autoplay muted loop playsinline poster="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1920&q=80">
+    </video>
+  </div>
+  <div class="hero-overlay"></div>
+
+  <div class="hero-content">
+    <p class="hero-eyebrow">Cocina &amp; Folklor · Morelia</p>
+    <div class="hero-cross-wrap">
+      <svg width="80" height="80" viewBox="0 0 100 100">
+        <polygon points="50,6 57,33 80,20 67,43 94,50 67,57 80,80 57,67 50,94 43,67 20,80 33,57 6,50 33,43 20,20 43,33" fill="var(--cross)"/>
+        <g fill="var(--gold)" opacity="0.9">
+          <ellipse cx="73" cy="27" rx="2" ry="3.5" transform="rotate(-45 73 27)"/>
+          <circle cx="73" cy="27" r="1.5"/>
+          <ellipse cx="73" cy="73" rx="2" ry="3.5" transform="rotate(45 73 73)"/>
+          <circle cx="73" cy="73" r="1.5"/>
+          <ellipse cx="27" cy="73" rx="2" ry="3.5" transform="rotate(-45 27 73)"/>
+          <circle cx="27" cy="73" r="1.5"/>
+          <ellipse cx="27" cy="27" rx="2" ry="3.5" transform="rotate(45 27 27)"/>
+          <circle cx="27" cy="27" r="1.5"/>
+        </g>
+        <circle cx="50" cy="50" r="9" fill="var(--ink)"/>
+        <circle cx="50" cy="50" r="4.5" fill="var(--gold)" opacity="0.6"/>
+      </svg>
+    </div>
+    <h1 class="hero-title">El Mesón<br/><em>de Tata Vasco</em></h1>
+    <div class="hero-rule">
+      <span class="hero-rule-line"></span>
+      <span class="hero-rule-gem"></span>
+      <span class="hero-rule-line"></span>
+    </div>
+    <p class="hero-sub">— desde 1530 · Morelia, Michoacán —</p>
+    <div class="hero-ctas">
+      <a href="#reservar" class="btn-primary"><span>Reservar Mesa</span></a>
+      <button class="btn-ghost" onclick="openMenuOverlay(0)">Explorar el Menú</button>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <span>Descubrir</span>
+    <div class="hero-scroll-line"></div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+   HISTORIA
+══════════════════════════════════════════ -->
+<section id="historia">
+  <div class="historia-inner">
+    <div class="historia-left">
+      <p class="sec-label reveal">Historia</p>
+      <h2 class="reveal d1">El Hombre<br/>que <em>Amó</em><br/>a Morelia</h2>
+      <p class="historia-quote-inline reveal d2">
+        "¿No os parece Indigno e Indecoroso de un siervo fiel que, después de haberme dado El Señor una esposa amantísima, la deje y abandone?"
+      </p>
+      <p class="reveal d3">Tata Vasco llegó a Mechuacan como oidor inspector y encontró una tierra herida. No vino a conquistar — vino a amar. Fundó hospitales, escuelas y comunidades donde la justicia, el arte y la cultura no eran lujo sino derecho.</p>
+      <p class="reveal d4" style="margin-top:1rem">Su legado es el ADN de nuestra ciudad. Este mesón es su hogar perpetuo.</p>
+    </div>
+    <div class="historia-right reveal-r d1">
+      <img class="historia-img-main"
+        src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=900&q=80"
+        alt="El Mesón de Tata Vasco"/>
+      <img class="historia-img-accent"
+        src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=600&q=80"
+        alt="Cocina michoacana"/>
+      <div class="historia-tag">
+        Orden de Malta<br/>1048 d.C.<br/>——<br/>Ocho Bienaventuranzas
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+   PHOTO STRIP
+══════════════════════════════════════════ -->
+<div class="photo-strip">
+  <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=600&h=440&q=75" alt="Cortes"/>
+  <img src="https://images.unsplash.com/photo-1467003909585-2f8a72700288?auto=format&fit=crop&w=1200&h=440&q=75" alt="Del Mar"/>
+  <img src="https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=600&h=440&q=75" alt="Postres"/>
+</div>
+
+<!-- ══════════════════════════════════════════
+   SERVICIOS
+══════════════════════════════════════════ -->
+<section id="servicios">
+  <div class="servicios-inner">
+    <div class="servicios-header">
+      <p class="sec-label reveal">Nuestros Servicios</p>
+      <h2 class="reveal d1">Cuatro Maneras<br/>de Vivir el Mesón</h2>
+    </div>
+    <div class="servicios-grid">
+      <!-- A la Carta -->
+      <div class="srv-card reveal d1" onclick="openMenuOverlay(0)">
+        <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=900&q=75" alt="A la Carta"/>
+        <div class="srv-card-overlay"></div>
+        <div class="srv-card-content">
+          <div class="srv-card-num">01</div>
+          <div class="srv-card-tag">Gastronomía de autor</div>
+          <div class="srv-card-title">A la Carta</div>
+          <div class="srv-card-desc">Explora nuestro menú completo a tu propio ritmo. Entradas, cortes al carbón, platillos michoacanos y postres artesanales — una experiencia 100% personalizada.</div>
+          <div class="srv-card-cta">Ver la Carta Digital</div>
+        </div>
+      </div>
+      <!-- Buffete -->
+      <div class="srv-card reveal d2" onclick="scrollToSection('reservar')">
+        <img src="https://images.unsplash.com/photo-1555244162-803834f70033?auto=format&fit=crop&w=900&q=75" alt="Buffete"/>
+        <div class="srv-card-overlay"></div>
+        <div class="srv-card-content">
+          <div class="srv-card-num">02</div>
+          <div class="srv-card-tag">Abundancia michoacana</div>
+          <div class="srv-card-title">Buffete</div>
+          <div class="srv-card-desc">Un festín de sabores tradicionales michoacanos. Sírvete a placer y descubre la enorme variedad de nuestra cocina en un ambiente relajado y abundante.</div>
+          <div class="srv-card-cta">Reservar para Buffete</div>
+        </div>
+      </div>
+      <!-- Menú Ejecutivo -->
+      <div class="srv-card reveal d3" onclick="openMenuOverlay('ejecutivo')">
+        <img src="https://images.unsplash.com/photo-1565299585323-38d6b0865b47?auto=format&fit=crop&w=900&q=75" alt="Menú Ejecutivo"/>
+        <div class="srv-card-overlay"></div>
+        <div class="srv-card-content">
+          <div class="srv-card-num">03</div>
+          <div class="srv-card-tag">Solo para llevar · Take Away</div>
+          <div class="srv-card-title">Menú Ejecutivo</div>
+          <div class="srv-card-desc">Diseñado para comidas de negocios o el ritmo del día a día. Una opción ágil, completa y con la misma calidad del Mesón — exclusivamente para llevar.</div>
+          <div class="srv-card-cta">Ver Menú Ejecutivo</div>
+        </div>
+      </div>
+      <!-- Eventos -->
+      <div class="srv-card reveal d4" onclick="openEventsModal()">
+        <img src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=900&q=75" alt="Eventos"/>
+        <div class="srv-card-overlay"></div>
+        <div class="srv-card-content">
+          <div class="srv-card-num">04</div>
+          <div class="srv-card-tag">Momentos irrepetibles</div>
+          <div class="srv-card-title">Organiza tu Evento</div>
+          <div class="srv-card-desc">Espacios privados, menús personalizados y atención de primer nivel para bodas, cumpleaños, cenas corporativas y catas. Cuéntanos tu visión y la hacemos realidad.</div>
+          <div class="srv-card-cta">Planificar mi Evento</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+   EVENTS WIZARD MODAL
+══════════════════════════════════════════ -->
+<div id="events-modal">
+  <div class="ev-backdrop" onclick="closeEventsModal()"></div>
+  <div class="ev-panel">
+    <div class="ev-header">
+      <div class="ev-header-text">
+        <div class="ev-header-eyebrow">El Mesón de Tata Vasco · Eventos</div>
+        <div class="ev-header-title">Crea tu Experiencia</div>
+      </div>
+      <button class="ev-close" onclick="closeEventsModal()">✕</button>
+    </div>
+    <div class="ev-progress" id="ev-progress">
+      <!-- rendered by JS -->
+    </div>
+    <div class="ev-body" id="ev-body">
+      <!-- Step 1: Type -->
+      <div class="ev-step active" id="ev-step-1">
+        <div class="ev-step-title">¿Qué tipo de evento celebras?</div>
+        <div class="ev-step-sub">Cada celebración merece su propio tratamiento.</div>
+        <div class="ev-options" id="ev-tipo-opts">
+          <div class="ev-opt" data-val="Boda o Compromiso" onclick="evSelect(this,'tipo')">
+            <div class="ev-opt-icon">💍</div>
+            <div class="ev-opt-name">Boda / Compromiso</div>
+            <div class="ev-opt-sub">Desde la petición hasta el festejo</div>
+          </div>
+          <div class="ev-opt" data-val="Cumpleaños" onclick="evSelect(this,'tipo')">
+            <div class="ev-opt-icon">🎂</div>
+            <div class="ev-opt-name">Cumpleaños</div>
+            <div class="ev-opt-sub">Íntimo o de gran celebración</div>
+          </div>
+          <div class="ev-opt" data-val="Reunión Corporativa" onclick="evSelect(this,'tipo')">
+            <div class="ev-opt-icon">🤝</div>
+            <div class="ev-opt-name">Corporativo</div>
+            <div class="ev-opt-sub">Reuniones, cierres, lanzamientos</div>
+          </div>
+          <div class="ev-opt" data-val="Cata de Vinos" onclick="evSelect(this,'tipo')">
+            <div class="ev-opt-icon">🍷</div>
+            <div class="ev-opt-name">Cata de Vinos</div>
+            <div class="ev-opt-sub">Maridaje guiado con chef y sommelier</div>
+          </div>
+          <div class="ev-opt" data-val="Aniversario" onclick="evSelect(this,'tipo')">
+            <div class="ev-opt-icon">✨</div>
+            <div class="ev-opt-name">Aniversario</div>
+            <div class="ev-opt-sub">Cena íntima o festejo especial</div>
+          </div>
+          <div class="ev-opt" data-val="Otro Evento" onclick="evSelect(this,'tipo')">
+            <div class="ev-opt-icon">🎊</div>
+            <div class="ev-opt-name">Otro</div>
+            <div class="ev-opt-sub">Cuéntanos tu idea</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 2: Details -->
+      <div class="ev-step" id="ev-step-2">
+        <div class="ev-step-title">Los detalles del evento</div>
+        <div class="ev-step-sub">Para preparar la experiencia perfecta necesitamos conocer un poco más.</div>
+        <div class="ev-form">
+          <div class="ev-frow">
+            <div class="ev-fgroup">
+              <label class="ev-label">Fecha preferida</label>
+              <input type="date" class="ev-input" id="ev-fecha">
+            </div>
+            <div class="ev-fgroup">
+              <label class="ev-label">Hora de inicio</label>
+              <select class="ev-select" id="ev-hora">
+                <option value="">Seleccionar...</option>
+                <option>8:30 am</option><option>9:00 am</option>
+                <option>12:00 pm</option><option>1:00 pm</option><option>2:00 pm</option>
+                <option>7:00 pm</option><option>7:30 pm</option><option>8:00 pm</option><option>8:30 pm</option>
+              </select>
+            </div>
+          </div>
+          <div class="ev-fgroup">
+            <label class="ev-label">Número de invitados</label>
+            <select class="ev-select" id="ev-personas">
+              <option value="">Seleccionar...</option>
+              <option>2–5 personas</option>
+              <option>6–12 personas</option>
+              <option>13–25 personas</option>
+              <option>26–50 personas</option>
+              <option>51–100 personas</option>
+              <option>Más de 100 personas</option>
+            </select>
+          </div>
+          <div class="ev-fgroup">
+            <label class="ev-label">Espacio preferido</label>
+            <select class="ev-select" id="ev-espacio">
+              <option value="">Seleccionar...</option>
+              <option>Salón privado completo</option>
+              <option>Mesa de honor en salón principal</option>
+              <option>Terraza exterior</option>
+              <option>Bar lounge</option>
+              <option>Sin preferencia — sorpréndanme</option>
+            </select>
+          </div>
+          <div class="ev-note">
+            💡 Nuestros espacios privados tienen capacidad para hasta 120 personas. Para grupos más grandes tenemos soluciones especiales — consúltenos.
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 3: Menu & Preferences -->
+      <div class="ev-step" id="ev-step-3">
+        <div class="ev-step-title">¿Cómo imaginas la experiencia?</div>
+        <div class="ev-step-sub">Cada detalle que compartas nos ayuda a superar tus expectativas.</div>
+        <div class="ev-form">
+          <div class="ev-fgroup">
+            <label class="ev-label">Tipo de servicio gastronómico</label>
+            <div class="ev-options" id="ev-servicio-opts" style="margin-bottom:1rem">
+              <div class="ev-opt" data-val="Menú degustación" onclick="evSelect(this,'servicio')">
+                <div class="ev-opt-icon">🍽️</div>
+                <div class="ev-opt-name">Degustación</div>
+                <div class="ev-opt-sub">Menú diseñado por el chef</div>
+              </div>
+              <div class="ev-opt" data-val="Buffet" onclick="evSelect(this,'servicio')">
+                <div class="ev-opt-icon">🥘</div>
+                <div class="ev-opt-name">Buffet privado</div>
+                <div class="ev-opt-sub">Variedad michoacana abundante</div>
+              </div>
+              <div class="ev-opt" data-val="Cena servida" onclick="evSelect(this,'servicio')">
+                <div class="ev-opt-icon">🕯️</div>
+                <div class="ev-opt-name">Cena servida</div>
+                <div class="ev-opt-sub">Servicio completo a la mesa</div>
+              </div>
+              <div class="ev-opt" data-val="Cóctel y botanas" onclick="evSelect(this,'servicio')">
+                <div class="ev-opt-icon">🥂</div>
+                <div class="ev-opt-name">Cóctel</div>
+                <div class="ev-opt-sub">Bebidas y bocadillos finos</div>
+              </div>
+            </div>
+          </div>
+          <div class="ev-fgroup">
+            <label class="ev-label">Restricciones alimentarias o peticiones especiales</label>
+            <textarea class="ev-textarea" id="ev-restricciones" placeholder="Vegetarianos, alergias, preferencias culturales, platos favoritos que deseas incluir..."></textarea>
+          </div>
+          <div class="ev-fgroup">
+            <label class="ev-label">Servicios adicionales (opcional)</label>
+            <select class="ev-select" id="ev-adicionales">
+              <option value="">Sin servicios adicionales</option>
+              <option>Decoración floral de temporada</option>
+              <option>Música en vivo (jarana, mariachi, jazz)</option>
+              <option>Sommelier personal para maridaje</option>
+              <option>Fotografía del evento</option>
+              <option>Pastel personalizado</option>
+              <option>Todo lo anterior — quiero la experiencia completa</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 4: Contact -->
+      <div class="ev-step" id="ev-step-4">
+        <div class="ev-step-title">Sus datos de contacto</div>
+        <div class="ev-step-sub">Le contactaremos en menos de 24 horas para confirmar disponibilidad y presentarle una propuesta personalizada.</div>
+        <div class="ev-form">
+          <div class="ev-frow">
+            <div class="ev-fgroup">
+              <label class="ev-label">Nombre completo</label>
+              <input type="text" class="ev-input" id="ev-nombre" placeholder="Su nombre">
+            </div>
+            <div class="ev-fgroup">
+              <label class="ev-label">Teléfono / WhatsApp</label>
+              <input type="tel" class="ev-input" id="ev-tel" placeholder="+52 443...">
+            </div>
+          </div>
+          <div class="ev-fgroup">
+            <label class="ev-label">Correo electrónico</label>
+            <input type="email" class="ev-input" id="ev-email" placeholder="correo@ejemplo.com">
+          </div>
+          <div class="ev-fgroup">
+            <label class="ev-label">¿Algo más que debamos saber? (opcional)</label>
+            <textarea class="ev-textarea" id="ev-notas" placeholder="Su visión, inspiración, estilo, preguntas..."></textarea>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 5: Summary -->
+      <div class="ev-step" id="ev-step-5">
+        <div class="ev-step-title">Su solicitud está lista</div>
+        <div class="ev-step-sub">Revisemos los detalles antes de enviar por WhatsApp.</div>
+        <div class="ev-summary" id="ev-summary">
+          <!-- rendered by JS -->
+        </div>
+        <p style="margin-top:1.5rem;font-family:var(--f-body);font-style:italic;font-size:0.92rem;color:rgba(180,154,74,0.55);line-height:1.6">
+          Al enviar, nuestro equipo recibirá su solicitud directamente en WhatsApp y le responderá con una propuesta completa en menos de 24 horas.
+        </p>
+      </div>
+    </div>
+
+    <div class="ev-footer" id="ev-footer">
+      <button class="ev-btn-back" id="ev-back" onclick="evPrev()">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M15 18l-6-6 6-6"/></svg>
+        Anterior
+      </button>
+      <button class="ev-btn-next" id="ev-next" onclick="evNext()">Continuar →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+   MENU OVERLAY — Digital Book
+══════════════════════════════════════════ -->
+<div id="menu-overlay">
+  <div class="mo-topbar">
+    <button class="mo-close" onclick="closeMenuOverlay()" aria-label="Cerrar menú">✕</button>
+    <div class="mo-brand">La Carta del Mesón</div>
+    <div class="mo-cart-pill" id="mo-cart-pill" onclick="showCartSummary()">
+      <svg width="12" height="12" viewBox="0 0 100 100"><polygon points="50,6 57,33 80,20 67,43 94,50 67,57 80,80 57,67 50,94 43,67 20,80 33,57 6,50 33,43 20,20 43,33" fill="currentColor"/><circle cx="50" cy="50" r="9" fill="#0A0604"/><circle cx="50" cy="50" r="4.5" fill="currentColor" opacity="0.5"/></svg>
+      <div class="mo-cart-count" id="mo-cart-count">0</div>
+      <span id="mo-cart-total">$0</span>
+    </div>
+  </div>
+  <div class="mo-tabs" id="mo-tabs"></div>
+  <div class="mo-book">
+    <div class="mo-page-content" id="mo-page-content">
+      <div class="mo-dishes-grid" id="mo-dishes-grid"></div>
+    </div>
+    <div class="mo-pagination" id="mo-pagination"></div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+   MENU SECTION (landing)
+══════════════════════════════════════════ -->
+<section id="menu-section">
+  <div class="menu-intro">
+    <div class="menu-intro-left">
+      <p class="sec-label reveal">Nuestra Cocina</p>
+      <h2 class="reveal d1">La Carta<br/>del Mesón</h2>
+      <p class="reveal d2">Bebidas, entradas, cortes al carbón, platillos michoacanos y postres artesanales. Navega por categorías como en un libro — una página a la vez.</p>
+      <button class="btn-primary reveal d3" onclick="openMenuOverlay(0)"><span>Abrir la Carta Digital</span></button>
+    </div>
+    <div class="menu-cats-grid reveal-r d1">
+      <button class="menu-cat-btn" onclick="openMenuOverlay(0)">
+        <img src="https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&fit=crop&w=400&q=60" alt="Bebidas"/>
+        <span class="cat-icon">🍷</span><span class="cat-name">Bebidas</span>
+      </button>
+      <button class="menu-cat-btn" onclick="openMenuOverlay(1)">
+        <img src="https://images.unsplash.com/photo-1533089860892-a7c6f0a88666?auto=format&fit=crop&w=400&q=60" alt="Desayunos"/>
+        <span class="cat-icon">🌅</span><span class="cat-name">Desayunos</span>
+      </button>
+      <button class="menu-cat-btn" onclick="openMenuOverlay(2)">
+        <img src="https://images.unsplash.com/photo-1541614101331-1a5a3a194e92?auto=format&fit=crop&w=400&q=60" alt="Entradas"/>
+        <span class="cat-icon">🥗</span><span class="cat-name">Entradas</span>
+      </button>
+      <button class="menu-cat-btn" onclick="openMenuOverlay(3)">
+        <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=400&q=60" alt="Cortes"/>
+        <span class="cat-icon">🥩</span><span class="cat-name">Cortes</span>
+      </button>
+      <button class="menu-cat-btn" onclick="openMenuOverlay(4)">
+        <img src="https://images.unsplash.com/photo-1467003909585-2f8a72700288?auto=format&fit=crop&w=400&q=60" alt="Del Mar"/>
+        <span class="cat-icon">🐟</span><span class="cat-name">Del Mar</span>
+      </button>
+      <button class="menu-cat-btn" onclick="openMenuOverlay('ejecutivo')">
+        <img src="https://images.unsplash.com/photo-1565299585323-38d6b0865b47?auto=format&fit=crop&w=400&q=60" alt="Ejecutivo"/>
+        <span class="cat-icon">📦</span><span class="cat-name">Ejecutivo</span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+   ESENCIA
+══════════════════════════════════════════ -->
+<section id="esencia">
+  <div class="esencia-inner">
+    <div class="esencia-header">
+      <p class="sec-label reveal">Nuestra Identidad</p>
+      <h2 class="reveal d1">La Esencia del Mesón</h2>
+    </div>
+    <div class="esencia-grid">
+      <div class="esencia-card reveal d1">
+        <div class="esencia-icon">🌽</div>
+        <div class="esencia-title">Tradición Viva</div>
+        <div class="esencia-text">Las recetas de Michoacán no son historia — son presente. Cada platillo honra a las manos que lo enseñaron: los mercados, los fogones de barro, las abuelas que nunca escribieron una receta porque no la necesitaban.</div>
+      </div>
+      <div class="esencia-card reveal d2">
+        <div class="esencia-icon">🌿</div>
+        <div class="esencia-title">Origen Puro</div>
+        <div class="esencia-text">Ingredientes de temporada, proveedores locales, kilómetros cero donde es posible. La honestidad del producto es el primer condimento. No añadimos artificio a lo que ya es perfecto.</div>
+      </div>
+      <div class="esencia-card reveal d3">
+        <div class="esencia-icon">🔥</div>
+        <div class="esencia-title">Tiempo y Fuego</div>
+        <div class="esencia-text">El carbón, el comal, la olla de barro. Técnicas que no se apresuran. Aquí el fuego no es herramienta — es lenguaje. La paciencia es el ingrediente que no aparece en la carta.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+   MISIÓN
+══════════════════════════════════════════ -->
+<section id="mision">
+  <div class="mision-bg-img"></div>
+  <div class="mision-inner">
+    <p class="sec-label reveal">Misión</p>
+    <div style="margin:0.5rem 0 1rem" class="reveal d1">
+      <svg width="36" height="36" viewBox="0 0 100 100">
+        <polygon points="50,6 57,33 80,20 67,43 94,50 67,57 80,80 57,67 50,94 43,67 20,80 33,57 6,50 33,43 20,20 43,33" fill="var(--gold)" opacity="0.4"/>
+        <circle cx="50" cy="50" r="8" fill="var(--ink)"/>
+        <circle cx="50" cy="50" r="4" fill="var(--gold)" opacity="0.4"/>
+      </svg>
+    </div>
+    <h2 class="reveal d2">El Hogar Acogedor<br/>de la Fusión Cultural</h2>
+    <p class="mision-text reveal d3">Somos el hogar acogedor de la fusión cultural que existe desde antes de la fundación de nuestra ciudad. Ensalzamos nuestras raíces y honramos la mezcolanza criolla que nos regala un folklor atemporal.</p>
+    <p class="mision-text reveal d4">Cuidamos con responsabilidad la creatividad que llena de prosperidad a las familias y a los corazones — proveyéndoles una experiencia multisensorial, momentos íntimos e inolvidables en contacto con el arte, la gastronomía y la buena compañía.</p>
+    <div style="margin-top:3rem" class="reveal d5">
+      <a href="#reservar" class="btn-primary"><span>Vivir la Experiencia</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+   RESERVAR
+══════════════════════════════════════════ -->
+<section id="reservar">
+  <div class="reservar-inner">
+    <div class="reservar-left">
+      <p class="sec-label reveal">Reservaciones</p>
+      <h2 class="reveal d1">Reserva<br/>Tu Mesa</h2>
+      <p class="reveal d2">Cada visita a El Mesón es un momento irrepetible. Reserva con anticipación para asegurar la experiencia que mereces.</p>
+      <div class="contact-info reveal d3">
+        <div class="contact-row">
+          <div class="contact-icon">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--cross)" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          </div>
+          <div><div class="contact-lbl">Ubicación</div><div class="contact-val">Centro Histórico · Morelia, Michoacán</div></div>
+        </div>
+        <div class="contact-row">
+          <div class="contact-icon">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--cross)" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          </div>
+          <div><div class="contact-lbl">Horarios</div><div class="contact-val">Mar–Dom: 8:30am – 10:00pm<br/>Lunes: Cerrado</div></div>
+        </div>
+        <div class="contact-row">
+          <div class="contact-icon">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          </div>
+          <div>
+            <div class="contact-lbl">WhatsApp</div>
+            <div class="contact-val"><a href="https://wa.me/524431234567" style="color:inherit">+52 443 123 4567</a></div>
+          </div>
+        </div>
+        <div class="contact-row">
+          <div class="contact-icon">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--cross)" stroke-width="1.8"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1.5" fill="var(--cross)" stroke="none"/></svg>
+          </div>
+          <div>
+            <div class="contact-lbl">Instagram</div>
+            <div class="contact-val"><a href="https://www.instagram.com/elmesondetatavasco/" target="_blank" style="color:inherit">@elmesondetatavasco</a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="reveal-r d1">
+      <div class="reservar-form" id="reservar-form">
+        <div class="form-row">
+          <div class="fgroup"><label class="flabel" for="r-nombre">Nombre</label><input type="text" id="r-nombre" class="finput" placeholder="Su nombre completo"></div>
+          <div class="fgroup"><label class="flabel" for="r-tel">Teléfono</label><input type="tel" id="r-tel" class="finput" placeholder="+52 443..."></div>
+        </div>
+        <div class="fgroup"><label class="flabel" for="r-email">Correo</label><input type="email" id="r-email" class="finput" placeholder="correo@ejemplo.com"></div>
+        <div class="form-row">
+          <div class="fgroup"><label class="flabel" for="r-fecha">Fecha</label><input type="date" id="r-fecha" class="finput"></div>
+          <div class="fgroup"><label class="flabel" for="r-hora">Hora</label>
+            <select id="r-hora" class="fselect">
+              <option value="">Seleccionar...</option>
+              <option>8:30 am</option><option>9:00 am</option><option>10:00 am</option>
+              <option>11:00 am</option><option>12:00 pm</option><option>1:00 pm</option>
+              <option>2:00 pm</option><option>3:00 pm</option><option>7:00 pm</option>
+              <option>7:30 pm</option><option>8:00 pm</option><option>8:30 pm</option><option>9:00 pm</option>
+            </select>
+          </div>
+        </div>
+        <div class="fgroup"><label class="flabel" for="r-personas">Personas</label>
+          <select id="r-personas" class="fselect">
+            <option value="">Seleccionar...</option>
+            <option>1 persona</option><option>2 personas</option><option>3 personas</option>
+            <option>4 personas</option><option>5 personas</option><option>6 personas</option>
+            <option>7–10 personas</option><option>Grupo (+10)</option>
+          </select>
+        </div>
+        <div class="fgroup"><label class="flabel" for="r-notas">Ocasión o notas</label>
+          <textarea id="r-notas" class="ftextarea" placeholder="Cumpleaños, aniversario, restricciones alimentarias..."></textarea>
+        </div>
+        <button class="btn-reservar" onclick="submitReservation()"><span>Confirmar Reservación</span></button>
+      </div>
+      <div class="form-success" id="form-success">
+        <svg width="44" height="44" viewBox="0 0 100 100" style="margin:0 auto 1rem">
+          <polygon points="50,6 57,33 80,20 67,43 94,50 67,57 80,80 57,67 50,94 43,67 20,80 33,57 6,50 33,43 20,20 43,33" fill="var(--cross)" opacity="0.7"/>
+          <circle cx="50" cy="50" r="7" fill="var(--cream)"/>
+          <path d="M44 50 L48 54 L57 45" stroke="var(--cross)" stroke-width="3" fill="none" stroke-linecap="round"/>
+        </svg>
+        <h3>Solicitud Recibida</h3>
+        <p>Nos pondremos en contacto muy pronto para confirmar su reservación. Bienvenido al Mesón.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+   FOOTER
+══════════════════════════════════════════ -->
+<footer id="footer">
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="footer-brand-name">El Mesón de</div>
+        <div class="footer-brand-main">Tata Vasco</div>
+        <p>Cocina michoacana, arte y buena compañía en el corazón de Morelia. Un hogar para la fusión cultural que existe desde antes de la fundación de nuestra ciudad.</p>
+        <div class="footer-social">
+          <a href="https://www.instagram.com/elmesondetatavasco/" target="_blank" rel="noopener" aria-label="Instagram">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/>
+              <circle cx="17.5" cy="6.5" r="1.5" fill="currentColor" stroke="none"/>
+            </svg>
+          </a>
+          <a href="https://wa.me/524431234567" target="_blank" rel="noopener" aria-label="WhatsApp">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="opacity:0.9">
+              <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Menú</h4>
+        <ul>
+          <li onclick="openMenuOverlay(0)">Bebidas</li>
+          <li onclick="openMenuOverlay(1)">Desayunos</li>
+          <li onclick="openMenuOverlay(2)">Entradas</li>
+          <li onclick="openMenuOverlay(3)">Cortes</li>
+          <li onclick="openMenuOverlay('ejecutivo')">Menú Ejecutivo</li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>El Mesón</h4>
+        <ul>
+          <li onclick="scrollToSection('historia')">Historia</li>
+          <li onclick="openEventsModal()">Eventos</li>
+          <li onclick="scrollToSection('esencia')">Esencia</li>
+          <li onclick="scrollToSection('mision')">Misión</li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Horarios</h4>
+        <ul>
+          <li>Mar–Jue: 8:30am – 9pm</li>
+          <li>Vie–Sáb: 8:30am – 10pm</li>
+          <li>Domingo: 8:30am – 6pm</li>
+          <li>Lunes: Cerrado</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copy">© 2026 El Mesón de Tata Vasco · Morelia, Michoacán</p>
+      <svg width="26" height="26" viewBox="0 0 100 100" style="opacity:0.22">
+        <polygon points="50,6 57,33 80,20 67,43 94,50 67,57 80,80 57,67 50,94 43,67 20,80 33,57 6,50 33,43 20,20 43,33" fill="var(--gold)"/>
+        <circle cx="50" cy="50" r="8" fill="var(--ink)"/>
+      </svg>
+      <p class="footer-copy">
+        <a href="https://www.instagram.com/elmesondetatavasco/" target="_blank" style="color:inherit">Instagram</a>
+        &nbsp;·&nbsp;
+        <a href="https://wa.me/524431234567" target="_blank" style="color:inherit">WhatsApp</a>
+      </p>
+    </div>
+  </div>
+</footer>
+
+<!-- ══════════════════════════════════════════
+   CHAT
+══════════════════════════════════════════ -->
+<div id="chat-fab" onclick="openChat()">
+  <div class="fab-tip">Hablar con Vasco</div>
+  <svg width="26" height="26" viewBox="0 0 100 100">
+    <polygon points="50,6 57,33 80,20 67,43 94,50 67,57 80,80 57,67 50,94 43,67 20,80 33,57 6,50 33,43 20,20 43,33" fill="var(--parchment)"/>
+    <circle cx="50" cy="50" r="9" fill="var(--plum)"/>
+    <circle cx="50" cy="50" r="4.5" fill="var(--parchment)" opacity="0.5"/>
+  </svg>
+</div>
+
+<div id="chat-panel">
+  <div class="cp-head">
+    <div class="cp-av">
+      <svg width="18" height="18" viewBox="0 0 100 100">
+        <polygon points="50,6 57,33 80,20 67,43 94,50 67,57 80,80 57,67 50,94 43,67 20,80 33,57 6,50 33,43 20,20 43,33" fill="var(--gold)" opacity="0.9"/>
+        <circle cx="50" cy="50" r="8" fill="#100A07"/>
+        <circle cx="50" cy="50" r="4" fill="var(--gold)" opacity="0.55"/>
+      </svg>
+    </div>
+    <div class="cp-info">
+      <div class="cp-name">Vasco · Anfitrión</div>
+      <div class="cp-status"><span class="cp-dot"></span> En línea</div>
+    </div>
+    <button class="cp-close" onclick="closeChat()">✕</button>
+  </div>
+  <div class="cp-qps" id="cp-qps">
+    <button class="cp-qp" onclick="cpSend(this.textContent)">¿Qué recomiendas?</button>
+    <button class="cp-qp" onclick="cpSend(this.textContent)">Platillos michoacanos</button>
+    <button class="cp-qp" onclick="cpSend(this.textContent)">Cortes de carne</button>
+    <button class="cp-qp" onclick="cpSend(this.textContent)">¿Qué son los Uchepos?</button>
+    <button class="cp-qp" onclick="cpSend(this.textContent)">Historia de Tata Vasco</button>
+  </div>
+  <div class="cp-msgs" id="cp-msgs"></div>
+  <div class="cp-input-row">
+    <textarea class="cp-input" id="cp-input" placeholder="Escribe al anfitrión..." rows="1"
+      onkeydown="cpKey(event)" oninput="cpResize(this)"></textarea>
+    <button class="cp-send" id="cp-send" onclick="cpSend()">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+        <line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/>
+      </svg>
+    </button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+   KITCHEN VIEW
+══════════════════════════════════════════ -->
+<div id="kitchen-view" style="display:none">
+  <div class="kitchen-hd">
+    <div>
+      <div class="kitchen-brand-name">El Mesón de Tata Vasco</div>
+      <div class="kitchen-brand-sub">Panel de Cocina</div>
+    </div>
+    <div class="kitchen-controls">
+      <button class="kitchen-refresh" onclick="loadKitchenOrders()">↻ Actualizar</button>
+      <button class="kitchen-clear" onclick="clearAllOrders()">Limpiar todo</button>
+    </div>
+  </div>
+  <div class="kitchen-body" id="kitchen-body">
+    <div class="kitchen-empty" id="kitchen-empty" style="text-align:center;padding:4rem 2rem">
+      <p>Sin comandas pendientes</p>
+      <span>Las nuevas comandas aparecerán aquí automáticamente</span>
+    </div>
+    <div class="kitchen-orders" id="kitchen-orders"></div>
+  </div>
+</div>
+
+<script>
+/* ══════════════════════════════════════════
+   LOADER — Auto dismiss
+══════════════════════════════════════════ */
+window.addEventListener('DOMContentLoaded', () => {
+  setTimeout(() => {
+    const loader = document.getElementById('loader');
+    loader.classList.add('fade-out');
+    setTimeout(() => { loader.style.display = 'none'; }, 1000);
+  }, 2800);
+});
+
+/* ══════════════════════════════════════════
+   MENU DATA
+══════════════════════════════════════════ */
+const MENU = {
+  "Bebidas":[
+    {n:"Vino Tinto de la Casa",p:"$89/copa",d:"Selección de Baja California, notas de fruta roja"},
+    {n:"Vino Blanco de la Casa",p:"$89/copa",d:"Fresco y mineral, ideal para mariscos"},
+    {n:"Mezcal de la Casa",p:"$110/copa",d:"Artesanal michoacano, notas ahumadas y cítricas"},
+    {n:"Michelada Tata Vasco",p:"$85",d:"Cerveza artesanal, clamato, limón y especias de la casa"},
+    {n:"Limonada Mineral",p:"$65",d:"Limón amarillo, agua mineral y menta fresca"},
+    {n:"Agua de Jamaica",p:"$55",d:"Flor de Jamaica de Michoacán, sin azúcar refinada"},
+    {n:"Agua de Horchata",p:"$55",d:"Receta tradicional con canela, vainilla y almendras"},
+    {n:"Café Americano",p:"$55",d:"Café de origen michoacano, tostado medio"},
+    {n:"Cappuccino del Mesón",p:"$65",d:"Café michoacano, leche espumada, canela y cacao"},
+    {n:"Agua Mineral",p:"$35",d:"Natural o sin gas, 600ml"},
+  ],
+  "Desayunos":[
+    {n:"Aporreadillo",p:"$145",d:"Cecina revuelta con huevo, salsa roja tatemada, frijoles y tortilla de mano"},
+    {n:"Uchepos Tata Vasco",p:"$145 / $175",d:"3 tamales de elote dulce michoacano, salsa verde, crema y cotija"},
+    {n:"Corunda de los Once Pueblos",p:"$145 / $175",d:"4 tamales de maíz blanco, salsa roja, crema y cotija"},
+    {n:"Enchiladas Verdes",p:"$145",d:"Tortillas en crema de poblano, pollo, gratinadas con gouda"},
+    {n:"Chilaquiles Sencillos",p:"$129",d:"Salsa verde, roja o chipotle, frijoles y cotija · +Proteína $60"},
+    {n:"Huevos al Gusto",p:"$145",d:"Rancheros, estrellados, mexicana o divorciados con frijoles"},
+    {n:"Huevos Ponchados",p:"$169",d:"Benedictinos (jamón + holandesa) o Tata Vasco (crema de chile poblano)"},
+    {n:"Hotcakes",p:"$129",d:"Dulces (fruta + compota) o Salados (tocino, salchicha, 2 huevos)"},
+    {n:"Avocado Toast",p:"$129",d:"Pan dorado, aguacate, queso panela y huevos pochados"},
+    {n:"Bowl de Frutas",p:"$79",d:"Frutas de temporada, granola y yogurt griego"},
+  ],
+  "Entradas":[
+    {n:"Guacamole con Chapulines",p:"$159",d:"Aguacate al pico de gallo, chapulines crujientes, totopos"},
+    {n:"Papas del Mesón",p:"$159",d:"Cambray al ajillo, pesto, diabla o cilantro"},
+    {n:"Sopa Tarasca",p:"$80",d:"Frijol, julianas de tortilla, chile negro, cotija y crema"},
+    {n:"Crema de Uchepo",p:"$85",d:"Elote tierno, ceniza de tortilla y elote baby"},
+    {n:"Queso Fundido",p:"$189",d:"Gouda fundido, tortillas de harina, chistorra o portobello"},
+    {n:"Croquetas Tata Vasco",p:"$189",d:"Jamón serrano y queso"},
+    {n:"Carpaccio de Salmón",p:"$189",d:"Láminas de salmón, vinagreta de frutos rojos y alcaparras"},
+    {n:"Provolone Empanizado",p:"$249",d:"Queso italiano crujiente, chimichurri casero y jamón serrano"},
+    {n:"Tabla de Quesos y Carnes",p:"$399 / $799",d:"Quesos, salami, jamón serrano, chorizo ibérico y compota"},
+  ],
+  "Carnes & Cortes":[
+    {n:"Rib-Eye",p:"$480",d:"300g al carbón, 2 guarniciones a elegir"},
+    {n:"T-Bone",p:"$470",d:"300g al carbón, 2 guarniciones a elegir"},
+    {n:"New York",p:"$460",d:"300g al carbón, 2 guarniciones a elegir"},
+    {n:"Picaña",p:"$470",d:"300g al carbón, 2 guarniciones a elegir"},
+    {n:"Arrachera",p:"$450",d:"300g al carbón, 2 guarniciones a elegir"},
+    {n:"Chamorro en Adobo",p:"$329",d:"700g estilo carnitas, pico de gallo, cremoso de aguacate, tortillas"},
+    {n:"Filete Chemita",p:"$399",d:"Filete de caña en salsa chemita de la casa, 2 guarniciones"},
+    {n:"Filete Mignon",p:"$399",d:"En tocino con reducción de vino tinto y champiñones, 2 guarniciones"},
+    {n:"Rib Eye Taco",p:"$299",d:"3 tacos en tortilla de maíz azul, cilantro y cebolla"},
+    {n:"Pulpo Adobado",p:"$220",d:"3 tacos, adobo de chiles secos, mayonesa de guajillo y piña asada"},
+  ],
+  "Del Mar":[
+    {n:"Salmón al Grill",p:"$320",d:"Sellado al carbón, espárragos y cotija"},
+    {n:"Pulpo al Carbón",p:"$320",d:"Adobo de chiles secos, piña asada, chips de camote"},
+    {n:"Atún al Grill",p:"$249",d:"Medallón sellado sobre ensalada y espárragos"},
+    {n:"Camarones al Ajillo",p:"$269",d:"Con ensalada y arroz"},
+    {n:"Camarones a la Diabla",p:"$269",d:"Con ensalada y arroz"},
+    {n:"Camarones Rellenos",p:"$269",d:"Con ensalada y arroz"},
+  ],
+  "Especialidades":[
+    {n:"Morisqueta",p:"$139",d:"Arroz blanco, frijoles de la olla, costilla en salsa roja y cotija"},
+    {n:"Pollo Marinado",p:"$229",d:"Muslo y pierna en jengibre y naranja, chips de camote"},
+    {n:"Hamburguesa Tata Vasco",p:"$249",d:"Bollo artesanal a la leña, carne angus, papas a la francesa"},
+    {n:"Tampiqueña",p:"$399",d:"Filete, enchiladas, guacamole, rajas con crema y frijoles"},
+  ],
+  "Postres":[
+    {n:"Abismo Tata",p:"$130",d:"Bizcocho de chocolate con helado"},
+    {n:"Cheesecake",p:"$130",d:"Compota de frutos rojos y helado"},
+    {n:"Pastel de Macadamia",p:"$130",d:"Bizcocho con nuez de macadamia y helado"},
+    {n:"Postre Vasco",p:"$100",d:"Strudel, compota, helado de romero con miel y merengue"},
+    {n:"Tarta de Limón Amarillo",p:"$100",d:"Crema de limón y helado"},
+  ],
+};
+
+const MENU_EJECUTIVO = [
+  {tag:"Entrada",n:"Sopa Tarasca",p:"incluida",d:"La sopa icónica del Mesón"},
+  {tag:"Plato Principal",n:"Morisqueta del Día",p:"incluida",d:"Arroz, frijoles y guisado del día"},
+  {tag:"Plato Principal",n:"Pollo Marinado",p:"incluida",d:"Muslo y pierna con guarnición de temporada"},
+  {tag:"Plato Principal",n:"Pasta del Mesón",p:"incluida",d:"Pasta artesanal con salsa del día"},
+  {tag:"Bebida",n:"Agua Fresca del Día",p:"incluida",d:"Jamaica, horchata o tamarindo"},
+  {tag:"Postre",n:"Postre del Día",p:"incluida",d:"Postre artesanal rotativo"},
+];
+
+const CAT_IMG = {
+  'Bebidas':'1510812431401-41d2bd2722f3',
+  'Desayunos':'1533089860892-a7c6f0a88666',
+  'Entradas':'1541614101331-1a5a3a194e92',
+  'Carnes & Cortes':'1546069901-ba9599a7e63c',
+  'Del Mar':'1467003909585-2f8a72700288',
+  'Especialidades':'1565958011703-44f9829ba187',
+  'Postres':'1551024601-bec78aea704b',
+};
+const DISH_IMG = {
+  'Vino Tinto de la Casa':'1510812431401-41d2bd2722f3',
+  'Mezcal de la Casa':'1558618666-fcd25c85cd64',
+  'Cappuccino del Mesón':'1509042239860-f550ce710b93',
+  'Café Americano':'1495474472287-4d71bcdd2085',
+  'Uchepos Tata Vasco':'1543339308-43e59d6b73a6',
+  'Huevos Ponchados':'1533089860892-a7c6f0a88666',
+  'Avocado Toast':'1482049016688-2d3e1b311543',
+  'Guacamole con Chapulines':'1618517351161-52bba8af9d9b',
+  'Tabla de Quesos y Carnes':'1505575026-8b1df4f2cdf1',
+  'Carpaccio de Salmón':'1467003909585-2f8a72700288',
+  'Sopa Tarasca':'1547592180-85f173990554',
+  'Rib-Eye':'1546069901-ba9599a7e63c',
+  'T-Bone':'1448507645223-8c57b7754b1e',
+  'Filete Mignon':'1414235077428-338989a2e8c0',
+  'Filete Chemita':'1414235077428-338989a2e8c0',
+  'Salmón al Grill':'1467003909585-2f8a72700288',
+  'Pulpo al Carbón':'1590301157890-4810ed352733',
+  'Atún al Grill':'1485921309-92e9cb93a2b4',
+  'Hamburguesa Tata Vasco':'1568901346375-23c9450c58cd',
+  'Abismo Tata':'1551024601-bec78aea704b',
+  'Cheesecake':'1578985545062-bc4fa1de7d9c',
+};
+function dishImg(name, cat) {
+  const id = DISH_IMG[name] || CAT_IMG[cat] || '1414235077428-338989a2e8c0';
+  return `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=600&h=400&q=70`;
+}
+
+/* ══════════════════════════════════════════
+   MENU OVERLAY — Digital Book / Pagination
+══════════════════════════════════════════ */
+const MENU_TABS = [
+  { id:'bebidas',   label:'Bebidas',         cat:'Bebidas' },
+  { id:'desayunos', label:'Desayunos',        cat:'Desayunos' },
+  { id:'entradas',  label:'Entradas',         cat:'Entradas' },
+  { id:'cortes',    label:'Cortes & Carnes',  cat:'Carnes & Cortes' },
+  { id:'mar',       label:'Del Mar',          cat:'Del Mar' },
+  { id:'especial',  label:'Especialidades',   cat:'Especialidades' },
+  { id:'postres',   label:'Postres',          cat:'Postres' },
+  { id:'ejecutivo', label:'Menú Ejecutivo 📦', cat:'ejecutivo' },
+];
+
+let moActiveTab = 0;
+let moPage = 0;
+let moCart = new Map();
+const ITEMS_PER_PAGE = 12;
+
+function openMenuOverlay(tabIdx) {
+  const idx = tabIdx === 'ejecutivo' ? 7 : (tabIdx || 0);
+  moActiveTab = idx;
+  moPage = 0;
+  document.getElementById('menu-overlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+  renderMenuTabs();
+  renderMenuPage();
+}
+function closeMenuOverlay() {
+  document.getElementById('menu-overlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function renderMenuTabs() {
+  const el = document.getElementById('mo-tabs');
+  el.innerHTML = MENU_TABS.map((t,i) => `
+    <button class="mo-tab${i===moActiveTab?' active':''}" onclick="setMoTab(${i})">${t.label}</button>
+  `).join('');
+}
+
+function setMoTab(i) {
+  moActiveTab = i; moPage = 0;
+  renderMenuTabs(); renderMenuPage();
+}
+
+function renderMenuPage() {
+  const tab = MENU_TABS[moActiveTab];
+  const content = document.getElementById('mo-page-content');
+  const pagination = document.getElementById('mo-pagination');
+
+  if (tab.cat === 'ejecutivo') {
+    renderEjecutivoPanel(content, pagination);
+    return;
+  }
+
+  const items = MENU[tab.cat] || [];
+  const totalPages = Math.ceil(items.length / ITEMS_PER_PAGE);
+  const start = moPage * ITEMS_PER_PAGE;
+  const pageItems = items.slice(start, start + ITEMS_PER_PAGE);
+
+  content.innerHTML = '';
+  const grid = document.createElement('div');
+  grid.className = 'mo-dishes-grid';
+  pageItems.forEach(item => {
+    const qty = moCart.get(item.n)?.qty || 0;
+    const card = document.createElement('div');
+    card.className = 'mo-dish-card';
+    card.innerHTML = `
+      <img class="mo-dish-img" src="${dishImg(item.n, tab.cat)}" alt="${item.n}" loading="lazy"
+        onerror="this.src='data:image/svg+xml,%3Csvg xmlns=\\'http://www.w3.org/2000/svg\\' width=\\'600\\' height=\\'400\\'%3E%3Crect width=\\'600\\' height=\\'400\\' fill=\\'%231C100A\\'/%3E%3C/svg%3E'">
+      <div class="mo-dish-body">
+        <div class="mo-dish-name">${item.n}</div>
+        <div class="mo-dish-desc">${item.d}</div>
+        <div class="mo-dish-foot">
+          <div class="mo-dish-price">${item.p}</div>
+          <button class="mo-dish-add" onclick="moAddItem('${item.n.replace(/'/g,"\\'")}','${tab.cat}','${item.p.replace(/'/g,"\\'")}')">
+            ${qty > 0 ? `✓ ×${qty}` : '+ Añadir'}
+          </button>
+        </div>
+      </div>`;
+    grid.appendChild(card);
+  });
+  content.appendChild(grid);
+
+  // Pagination
+  if (totalPages <= 1) { pagination.innerHTML = ''; return; }
+  let dots = Array.from({length:totalPages}, (_,i) =>
+    `<div class="mo-page-dot${i===moPage?' active':''}" onclick="setMoPage(${i})"></div>`
+  ).join('');
+  pagination.innerHTML = `
+    <button class="mo-page-btn" onclick="setMoPage(${moPage-1})" ${moPage===0?'disabled':''}>← Anterior</button>
+    <div style="display:flex;gap:6px;align-items:center">${dots}</div>
+    <div class="mo-page-indicator">Página ${moPage+1} / ${totalPages}</div>
+    <button class="mo-page-btn" onclick="setMoPage(${moPage+1})" ${moPage===totalPages-1?'disabled':''}>Siguiente →</button>
+  `;
+}
+
+function setMoPage(p) {
+  moPage = p;
+  renderMenuPage();
+  document.getElementById('mo-page-content').scrollTop = 0;
+}
+
+function renderEjecutivoPanel(content, pagination) {
+  pagination.innerHTML = '';
+  content.innerHTML = `
+    <div class="mo-ejecutivo-panel">
+      <div class="ej-header">
+        <div class="ej-badge">Solo para llevar · Take Away</div>
+        <div class="ej-intro">
+          <h3>Menú Ejecutivo del Mesón</h3>
+          <p>Diseñado para el ritmo del día de trabajo. La misma calidad e ingredientes michoacanos de El Mesón, empacados con cuidado para que los disfrutes donde quieras. Disponible de lunes a viernes, 11am a 4pm. No disponible para consumo en sitio.</p>
+        </div>
+      </div>
+      <div class="ej-grid">
+        ${MENU_EJECUTIVO.map(item => `
+          <div class="ej-card">
+            <div class="ej-card-tag">${item.tag}</div>
+            <div class="ej-card-name">${item.n}</div>
+            <div class="ej-card-desc">${item.d}</div>
+            <div class="ej-card-price">${item.p}</div>
+          </div>
+        `).join('')}
+      </div>
+      <p style="margin-top:2rem;font-family:var(--f-body);font-style:italic;font-size:1rem;color:rgba(237,230,206,0.5);line-height:1.7">El Menú Ejecutivo cambia cada semana según los ingredientes de temporada. El precio por persona es <strong style="color:var(--gold);font-style:normal">$165 MXN</strong> e incluye entrada, plato principal y bebida. Pedidos mínimo con 2 horas de anticipación.</p>
+      <button class="ej-wa-btn" onclick="pedirEjecutivoWA()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Ordenar Menú Ejecutivo por WhatsApp
+      </button>
+    </div>`;
+}
+
+function pedirEjecutivoWA() {
+  const msg = `Buenas tardes, me gustaría ordenar el Menú Ejecutivo para llevar de El Mesón de Tata Vasco. ¿Podría indicarme el menú de hoy y horario de entrega? Gracias.`;
+  window.open('https://wa.me/524431234567?text=' + encodeURIComponent(msg), '_blank');
+}
+
+function moAddItem(name, cat, price) {
+  const key = `${cat}|${name}`;
+  if (moCart.has(key)) moCart.get(key).qty++;
+  else moCart.set(key, {name, cat, price, qty:1});
+  updateMoCartUI();
+  renderMenuPage(); // refresh add buttons
+}
+
+function updateMoCartUI() {
+  let count = 0;
+  moCart.forEach(v => count += v.qty);
+  document.getElementById('mo-cart-count').textContent = count;
+  const total = [...moCart.values()].reduce((s,v) => {
+    const m = v.price.replace(/[,.]/g,'').match(/\$(\d+)/);
+    return s + (m ? parseInt(m[1]) * v.qty : 0);
+  }, 0);
+  document.getElementById('mo-cart-total').textContent = `$${total.toLocaleString()}`;
+}
+
+function showCartSummary() {
+  if (moCart.size === 0) return;
+  let lista = [...moCart.values()].map(v => `• ${v.qty}× ${v.name} (${v.price})`).join('\n');
+  const msg = `Buenas tardes, me gustaría realizar el siguiente pedido en El Mesón de Tata Vasco:\n\n${lista}\n\nQuedo en espera de su confirmación.`;
+  if (confirm(`Enviar pedido por WhatsApp:\n\n${lista}`)) {
+    window.open('https://wa.me/524431234567?text=' + encodeURIComponent(msg), '_blank');
+  }
+}
+
+/* ══════════════════════════════════════════
+   EVENTS WIZARD
+══════════════════════════════════════════ */
+const EV_STEPS = ['Tipo de Evento', 'Detalles', 'Experiencia', 'Contacto', 'Resumen'];
+let evStep = 1;
+const evData = {};
+
+function renderEvProgress() {
+  document.getElementById('ev-progress').innerHTML = EV_STEPS.map((label, i) => {
+    const n = i + 1;
+    const cls = n < evStep ? 'done' : n === evStep ? 'active' : '';
+    return `<div class="ev-step-dot ${cls}">
+      <div class="dot">${n < evStep ? '✓' : n}</div>
+      <span class="step-lbl">${label}</span>
+    </div>`;
+  }).join('');
+}
+
+function renderEvNav() {
+  const back = document.getElementById('ev-back');
+  const next = document.getElementById('ev-next');
+  back.style.visibility = evStep === 1 ? 'hidden' : 'visible';
+  if (evStep === 5) {
+    next.outerHTML = `<button class="ev-btn-wa" id="ev-next" onclick="submitEventWA()"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="flex-shrink:0"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>Enviar por WhatsApp</button>`;
+  } else {
+    const nextEl = document.getElementById('ev-next');
+    if (nextEl) nextEl.textContent = evStep === 4 ? 'Ver Resumen →' : 'Continuar →';
+  }
+}
+
+function renderEvSummary() {
+  document.getElementById('ev-summary').innerHTML = [
+    ['Tipo de evento', evData.tipo || '—'],
+    ['Fecha', evData.fecha || '—'],
+    ['Hora', evData.hora || '—'],
+    ['Invitados', evData.personas || '—'],
+    ['Espacio', evData.espacio || '—'],
+    ['Servicio', evData.servicio || '—'],
+    ['Adicionales', evData.adicionales || 'Sin servicios adicionales'],
+    ['Restricciones', evData.restricciones || '—'],
+    ['Contacto', evData.nombre ? `${evData.nombre} · ${evData.tel}` : '—'],
+    ['Correo', evData.email || '—'],
+  ].map(([k,v]) => `<div class="ev-summary-row"><span>${k}</span><span>${v}</span></div>`).join('');
+}
+
+function evSelect(el, key) {
+  el.closest('.ev-options').querySelectorAll('.ev-opt').forEach(o => o.classList.remove('sel'));
+  el.classList.add('sel');
+  evData[key] = el.dataset.val;
+}
+
+function evNext() {
+  // Collect data per step
+  if (evStep === 2) {
+    evData.fecha    = document.getElementById('ev-fecha').value;
+    evData.hora     = document.getElementById('ev-hora').value;
+    evData.personas = document.getElementById('ev-personas').value;
+    evData.espacio  = document.getElementById('ev-espacio').value;
+  }
+  if (evStep === 3) {
+    evData.restricciones = document.getElementById('ev-restricciones').value;
+    evData.adicionales   = document.getElementById('ev-adicionales').value;
+  }
+  if (evStep === 4) {
+    evData.nombre = document.getElementById('ev-nombre').value;
+    evData.tel    = document.getElementById('ev-tel').value;
+    evData.email  = document.getElementById('ev-email').value;
+    evData.notas  = document.getElementById('ev-notas').value;
+    renderEvSummary();
+  }
+  if (evStep >= 5) return;
+  document.getElementById(`ev-step-${evStep}`).classList.remove('active');
+  evStep++;
+  document.getElementById(`ev-step-${evStep}`).classList.add('active');
+  renderEvProgress();
+  renderEvNav();
+}
+
+function evPrev() {
+  if (evStep <= 1) return;
+  document.getElementById(`ev-step-${evStep}`).classList.remove('active');
+  evStep--;
+  document.getElementById(`ev-step-${evStep}`).classList.add('active');
+  // Restore next button if going back from step 5
+  const footer = document.getElementById('ev-footer');
+  if (!document.getElementById('ev-next')) {
+    footer.innerHTML = `
+      <button class="ev-btn-back" id="ev-back" onclick="evPrev()">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M15 18l-6-6 6-6"/></svg>
+        Anterior
+      </button>
+      <button class="ev-btn-next" id="ev-next" onclick="evNext()">Continuar →</button>`;
+  }
+  renderEvProgress();
+  renderEvNav();
+}
+
+function submitEventWA() {
+  const msg = `Buenas tardes, me gustaría solicitar información para organizar un evento en El Mesón de Tata Vasco:
+
+🎉 *Tipo:* ${evData.tipo || '—'}
+📅 *Fecha:* ${evData.fecha || '—'} a las ${evData.hora || '—'}
+👥 *Invitados:* ${evData.personas || '—'}
+🏛️ *Espacio:* ${evData.espacio || '—'}
+🍽️ *Servicio:* ${evData.servicio || '—'}
+➕ *Adicionales:* ${evData.adicionales || 'Ninguno'}
+📝 *Restricciones:* ${evData.restricciones || 'Ninguna'}
+
+*Contacto:* ${evData.nombre || '—'}
+*Teléfono:* ${evData.tel || '—'}
+*Email:* ${evData.email || '—'}
+${evData.notas ? `\n*Notas:* ${evData.notas}` : ''}
+
+Quedo en espera de su propuesta. Gracias.`;
+  window.open('https://wa.me/524431234567?text=' + encodeURIComponent(msg), '_blank');
+}
+
+function openEventsModal() {
+  evStep = 1;
+  document.querySelectorAll('.ev-step').forEach(s => s.classList.remove('active'));
+  document.getElementById('ev-step-1').classList.add('active');
+  // Reset footer
+  document.getElementById('ev-footer').innerHTML = `
+    <button class="ev-btn-back" id="ev-back" onclick="evPrev()" style="visibility:hidden">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M15 18l-6-6 6-6"/></svg>
+      Anterior
+    </button>
+    <button class="ev-btn-next" id="ev-next" onclick="evNext()">Continuar →</button>`;
+  renderEvProgress();
+  renderEvNav();
+  document.getElementById('events-modal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeEventsModal() {
+  document.getElementById('events-modal').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+/* ══════════════════════════════════════════
+   RESERVATION FORM
+══════════════════════════════════════════ */
+function submitReservation() {
+  const fields = ['r-nombre','r-tel','r-email','r-fecha','r-hora'];
+  const vals = fields.map(id => document.getElementById(id));
+  vals.forEach(el => el.style.borderColor = el.value.trim() ? '' : 'var(--cross)');
+  if (vals.some(el => !el.value.trim())) return;
+  document.getElementById('reservar-form').style.display = 'none';
+  document.getElementById('form-success').classList.add('visible');
+}
+
+/* ══════════════════════════════════════════
+   CHAT
+══════════════════════════════════════════ */
+const SYS = `Eres Vasco, el anfitrión digital de El Mesón de Tata Vasco — restaurante de alta cocina michoacana en Morelia, México. Tu nombre honra a Vasco de Quiroga, primer obispo de Mechuacan, caballero de la Orden de Malta.
+
+CARÁCTER: Elegante pero genuinamente cálido. Culto sin ser pedante. Hablas en español; respondes en inglés solo si el huésped lo inicia. Conciso pero sustancioso — 2 a 4 párrafos máximo.
+
+MENÚ DESTACADO: Uchepos Tata Vasco, Sopa Tarasca, Rib-Eye al carbón $480, Pulpo al Carbón $320, Abismo Tata $130. Desayunos desde $79, Entradas $159–$799, Carnes $329–$480, Del Mar $249–$320.
+
+MENÚ EJECUTIVO: Solo para llevar (take away). $165 por persona. Mar-Vie 11am-4pm. Incluye sopa, plato principal y bebida.
+
+REDES: Instagram @elmesondetatavasco · WhatsApp +52 443 123 4567
+
+REGLAS: Nunca inventes platillos ni precios. Cierra con calidez genuina.`;
+
+let chatHistory = [], cpBusy = false, chatInitialized = false;
+
+function openChat() {
+  document.getElementById('chat-panel').classList.add('open');
+  if (!chatInitialized) {
+    chatInitialized = true;
+    cpAddMsg('v', `Bienvenido a El Mesón de Tata Vasco. Soy Vasco, su anfitrión.\n\nEstoy aquí para guiarle por nuestra cocina michoacana, contarle la historia de este lugar o ayudarle a elegir el maridaje perfecto.\n\n¿En qué puedo servirle?`);
+  }
+}
+function closeChat() { document.getElementById('chat-panel').classList.remove('open'); }
+
+const cpCross = `<svg width="13" height="13" viewBox="0 0 100 100"><polygon points="50,6 57,33 80,20 67,43 94,50 67,57 80,80 57,67 50,94 43,67 20,80 33,57 6,50 33,43 20,20 43,33" fill="var(--gold)"/><circle cx="50" cy="50" r="9" fill="#100A07"/><circle cx="50" cy="50" r="4.5" fill="var(--gold)" opacity="0.5"/></svg>`;
+
+function cpAddMsg(role, text) {
+  const el = document.createElement('div');
+  el.className = `cp-msg ${role === 'v' ? 'v' : 'user'}`;
+  if (role === 'v') {
+    el.innerHTML = `<div class="cp-avatar v">${cpCross}</div>
+      <div class="cp-bubble"><div class="cp-sender">Vasco · Anfitrión</div>
+      <div>${text.replace(/\n/g,'<br>')}</div></div>`;
+  } else {
+    el.innerHTML = `<div class="cp-avatar u">✦</div>
+      <div class="cp-bubble"><div class="cp-sender">Tú</div><div>${text}</div></div>`;
+  }
+  const msgs = document.getElementById('cp-msgs');
+  msgs.appendChild(el);
+  msgs.scrollTop = msgs.scrollHeight;
+}
+function cpShowTyping() {
+  const el = document.createElement('div');
+  el.className = 'cp-msg v'; el.id = 'cp-typ';
+  el.innerHTML = `<div class="cp-avatar v">${cpCross}</div>
+    <div class="cp-bubble"><div class="cp-typing"><div class="cp-td"></div><div class="cp-td"></div><div class="cp-td"></div></div></div>`;
+  const msgs = document.getElementById('cp-msgs');
+  msgs.appendChild(el); msgs.scrollTop = msgs.scrollHeight;
+}
+function cpHideTyping() { document.getElementById('cp-typ')?.remove(); }
+async function cpSend(text) {
+  const inp = document.getElementById('cp-input');
+  const txt = text || inp.value.trim();
+  if (!txt || cpBusy) return;
+  if (!chatInitialized) openChat();
+  inp.value = ''; inp.style.height = 'auto';
+  cpAddMsg('u', txt);
+  document.getElementById('cp-qps').style.display = 'none';
+  chatHistory.push({ role:'user', content:txt });
+  cpBusy = true;
+  document.getElementById('cp-send').disabled = true;
+  cpShowTyping();
+  try {
+    const res = await fetch('https://api.anthropic.com/v1/messages', {
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({
+        model:'claude-sonnet-4-20250514',
+        max_tokens:1000, system:SYS, messages:chatHistory
+      })
+    });
+    const data = await res.json();
+    const reply = data.content?.[0]?.text || 'Mis disculpas, hay una interrupción momentánea.';
+    cpHideTyping();
+    chatHistory.push({ role:'assistant', content:reply });
+    cpAddMsg('v', reply);
+  } catch {
+    cpHideTyping();
+    cpAddMsg('v', 'Mis disculpas, hay una interrupción momentánea. Por favor intente de nuevo.');
+  }
+  cpBusy = false;
+  document.getElementById('cp-send').disabled = false;
+}
+function cpKey(e) { if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();cpSend();} }
+function cpResize(el) { el.style.height='auto'; el.style.height=Math.min(el.scrollHeight,100)+'px'; }
+
+/* ══════════════════════════════════════════
+   KITCHEN VIEW
+══════════════════════════════════════════ */
+function initKitchen(){
+  document.body.style.overflow='hidden';
+  document.getElementById('kitchen-view').style.display='flex';
+  document.getElementById('loader').style.display='none';
+  document.getElementById('nav').style.display='none';
+  document.getElementById('chat-fab').style.display='none';
+  loadKitchenOrders();
+  setInterval(loadKitchenOrders, 5000);
+}
+function loadKitchenOrders(){
+  let orders=[];
+  try { orders=JSON.parse(localStorage.getItem('tv_orders')||'[]'); } catch(e){}
+  const container=document.getElementById('kitchen-orders');
+  const empty=document.getElementById('kitchen-empty');
+  const active=orders.filter(o=>o.status!=='cancelada');
+  if(active.length===0){ empty.style.display='block'; container.innerHTML=''; return; }
+  empty.style.display='none';
+  container.innerHTML=active.map(o=>`
+    <div class="kitchen-card status-${o.status}" id="kc-${o.folio.replace('#','')}">
+      <div class="kitchen-card-hd">
+        <div><div class="kitchen-folio">Comanda ${o.folio}</div>
+          <div class="kitchen-meta">Mesa: ${o.mesa} · ${o.nombre}</div></div>
+        <div class="kitchen-time">${o.ts}</div>
+      </div>
+      <div class="kitchen-card-items">
+        ${o.items.map(it=>`<div class="kitchen-item-row"><span><span class="kitchen-item-qty">×${it.qty}</span>${it.name}</span><span style="font-size:.6rem;color:var(--taupe)">${it.cat}</span></div>`).join('')}
+      </div>
+      ${o.notas?`<div class="kitchen-notas">📝 ${o.notas}</div>`:''}
+      <div class="kitchen-card-actions">
+        ${o.status==='pendiente'?`<button class="kitchen-action-btn preparando" onclick="updateOrder('${o.folio}','preparando')">En Preparación</button>`:''}
+        ${o.status!=='listo'?`<button class="kitchen-action-btn listo" onclick="updateOrder('${o.folio}','listo')">✓ Listo</button>`:''}
+        <button class="kitchen-action-btn cancelar" onclick="updateOrder('${o.folio}','cancelada')">✕</button>
+      </div>
+    </div>`).join('');
+}
+function updateOrder(folio,status){
+  try {
+    const orders=JSON.parse(localStorage.getItem('tv_orders')||'[]');
+    const idx=orders.findIndex(o=>o.folio===folio);
+    if(idx>=0) orders[idx].status=status;
+    localStorage.setItem('tv_orders',JSON.stringify(orders));
+    loadKitchenOrders();
+  } catch(e){}
+}
+function clearAllOrders(){
+  if(confirm('¿Limpiar todas las comandas?')) { localStorage.removeItem('tv_orders'); loadKitchenOrders(); }
+}
+
+/* ══════════════════════════════════════════
+   UTILS / INIT
+══════════════════════════════════════════ */
+function scrollToSection(id) { document.getElementById(id)?.scrollIntoView({ behavior:'smooth' }); }
+
+if (location.search.includes('cocina')) initKitchen();
+
+// Scroll reveal
+const revealObs = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('visible'); revealObs.unobserve(e.target); }
+  });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal, .reveal-l, .reveal-r').forEach(el => revealObs.observe(el));
+
+// Nav scroll
+const navEl = document.getElementById('nav');
+window.addEventListener('scroll', () => navEl.classList.toggle('scrolled', window.scrollY > 60));
+</script>
+</body>
+</html>
